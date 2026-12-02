@@ -1,0 +1,28 @@
+{
+ "activity_as_of": "2026-12-02T14:49:00+09:00",
+ "snapshot_pulled_at": "2026-12-02T12:12:00+09:00",
+ "ran_at": "2026-12-02T14:53:06.983159+09:00",
+ "app_changed": true,
+ "meetings": 26,
+ "trend_days": [
+  "18 Nov",
+  "19 Nov",
+  "20 Nov",
+  "23 Nov",
+  "24 Nov",
+  "25 Nov",
+  "26 Nov",
+  "27 Nov",
+  "30 Nov",
+  "1 Dec",
+  "2 Dec"
+ ],
+ "missing_snapshot_columns": [
+  "per-rep activity counts incl. successful calls (sf_activity.csv: read_at, rep, range, prospects, calls, emails, successful_calls, bookings)",
+  "booking account/type (sf_bookings.csv: booking_id, rep, booked_date, account, contact_title, source, meeting_type)",
+  "email subjects (sf_emails.csv: date, rep, account, subject)"
+ ],
+ "warnings": [
+  "manifest gong_ok=false; using gong_calls.json as pulled (29 rows)"
+ ]
+}

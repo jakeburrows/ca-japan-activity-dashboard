@@ -1,0 +1,48 @@
+# Builds the dashboard to prove activity-dashboard/ still produces index.html.
+# Does not deploy. GitHub Pages for this repo is "Deploy from a branch" (main /),
+# which serves the root index.html that refresh.sh pushes. A Pages deploy job
+# would require switching that source to GitHub Actions and would stop those pushes
+# from updating the live site.
+name: Build activity dashboard
+
+on:
+  pull_request:
+    paths:
+      - "activity-dashboard/**"
+      - ".github/workflows/activity-dashboard-build.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "activity-dashboard/**"
+      - ".github/workflows/activity-dashboard-build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: activity-dashboard
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: activity-dashboard/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Confirm the page was written
+        run: test -s deploy/ca-japan-activity-dashboard/index.html

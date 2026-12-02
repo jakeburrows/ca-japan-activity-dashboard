@@ -1,0 +1,211 @@
+{
+ "_comment": "All Prospecting, Calls, Emails and Bookings from Jake's Salesforce reports All Calls, All Emails Sent (CONTACTS) and All Bookings, plus CA Prospects (Manager Approval = True, Most Recent Lead Source blank, by Created By), as of 2 Dec 2026 14:49 JST. Emails count contacts only. Daily = SF TODAY, weekly = SF THIS WEEK (Sun 29 Nov–Sat 5 Dec), monthly = THIS MONTH, quarterly = THIS QUARTER. Weekly can exceed monthly because the week started in November. refresh.py overlays snapshot data on top when sf_activity.csv is present.",
+ "activity_as_of": "2026-12-02T14:49:00+09:00",
+ "successful_goal_per_rep": {
+  "daily": null,
+  "weekly": null,
+  "monthly": null,
+  "quarterly": null
+ },
+ "reps": [
+  {
+   "name": "Younkyung",
+   "v": {
+    "daily": {
+     "Prospecting": 0,
+     "Calls": 0,
+     "Emails": 1,
+     "Bookings": 0
+    },
+    "weekly": {
+     "Prospecting": 8,
+     "Calls": 0,
+     "Emails": 9,
+     "Bookings": 2
+    },
+    "monthly": {
+     "Prospecting": 2,
+     "Calls": 0,
+     "Emails": 4,
+     "Bookings": 2
+    },
+    "quarterly": {
+     "Prospecting": 285,
+     "Calls": 81,
+     "Emails": 513,
+     "Bookings": 18
+    }
+   },
+   "successful": {
+    "daily": null,
+    "weekly": null,
+    "monthly": null,
+    "quarterly": null
+   }
+  },
+  {
+   "name": "Yuji",
+   "v": {
+    "daily": {
+     "Prospecting": 0,
+     "Calls": 0,
+     "Emails": 3,
+     "Bookings": 1
+    },
+    "weekly": {
+     "Prospecting": 2,
+     "Calls": 0,
+     "Emails": 13,
+     "Bookings": 7
+    },
+    "monthly": {
+     "Prospecting": 2,
+     "Calls": 0,
+     "Emails": 13,
+     "Bookings": 8
+    },
+    "quarterly": {
+     "Prospecting": 341,
+     "Calls": 26,
+     "Emails": 689,
+     "Bookings": 21
+    }
+   },
+   "successful": {
+    "daily": null,
+    "weekly": null,
+    "monthly": null,
+    "quarterly": null
+   }
+  },
+  {
+   "name": "Norihide",
+   "v": {
+    "daily": {
+     "Prospecting": 0,
+     "Calls": 0,
+     "Emails": 0,
+     "Bookings": 0
+    },
+    "weekly": {
+     "Prospecting": 0,
+     "Calls": 0,
+     "Emails": 1,
+     "Bookings": 1
+    },
+    "monthly": {
+     "Prospecting": 0,
+     "Calls": 0,
+     "Emails": 0,
+     "Bookings": 1
+    },
+    "quarterly": {
+     "Prospecting": 283,
+     "Calls": 14,
+     "Emails": 679,
+     "Bookings": 21
+    }
+   },
+   "successful": {
+    "daily": null,
+    "weekly": null,
+    "monthly": null,
+    "quarterly": null
+   }
+  },
+  {
+   "name": "Ayumi",
+   "v": {
+    "daily": {
+     "Prospecting": 0,
+     "Calls": 0,
+     "Emails": 2,
+     "Bookings": 0
+    },
+    "weekly": {
+     "Prospecting": 0,
+     "Calls": 0,
+     "Emails": 2,
+     "Bookings": 0
+    },
+    "monthly": {
+     "Prospecting": 0,
+     "Calls": 0,
+     "Emails": 2,
+     "Bookings": 0
+    },
+    "quarterly": {
+     "Prospecting": 0,
+     "Calls": 0,
+     "Emails": 2,
+     "Bookings": 0
+    }
+   },
+   "successful": {
+    "daily": null,
+    "weekly": null,
+    "monthly": null,
+    "quarterly": null
+   }
+  }
+ ],
+ "bookings": [
+  {
+   "id": "yk1",
+   "rep": "Younkyung",
+   "booked_date": "2026-12-01",
+   "when": "Tue 1 Dec",
+   "account": null,
+   "source": null,
+   "fresh": true,
+   "report": "00OPH00000BEWMg2AP"
+  },
+  {
+   "id": "yu1",
+   "rep": "Yuji",
+   "booked_date": "2026-12-01",
+   "when": "Tue 1 Dec",
+   "account": null,
+   "source": null,
+   "fresh": true,
+   "report": "00OPH00000BEWMg2AP"
+  },
+  {
+   "id": "yu2",
+   "rep": "Yuji",
+   "booked_date": "2026-12-01",
+   "when": "Tue 1 Dec",
+   "account": null,
+   "source": null,
+   "fresh": true,
+   "report": "00OPH00000BEWMg2AP"
+  },
+  {
+   "id": "yu3",
+   "rep": "Yuji",
+   "booked_date": "2026-11-30",
+   "when": "29–30 Nov (after the 17:06 read on 30 Nov)",
+   "account": null,
+   "source": null,
+   "fresh": true,
+   "report": "00OPH00000BFcrR2AT"
+  },
+  {
+   "id": "no1",
+   "rep": "Norihide",
+   "booked_date": "2026-12-01",
+   "when": "Tue 1 Dec",
+   "account": null,
+   "source": null,
+   "fresh": true,
+   "report": "00OPH00000BEWMg2AP"
+  }
+ ],
+ "monthly_targets_per_rep": {
+  "Prospecting": 100,
+  "Calls": 100,
+  "Emails": 200,
+  "Bookings": 10
+ },
+ "monthly_targets_note": "Jake, 1 Dec 2026 20:58 JST: 100 calls, 100 prospects, 200 emails, 10 outbound bookings per rep per month. Replaces goals_per_rep."
+}
