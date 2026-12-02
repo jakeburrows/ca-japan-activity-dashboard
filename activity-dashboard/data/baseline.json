@@ -1,6 +1,6 @@
 {
- "_comment": "All Prospecting, Calls, Emails and Bookings from Jake's Salesforce reports All Calls, All Emails Sent (CONTACTS) and All Bookings, plus CA Prospects (Manager Approval = True, Most Recent Lead Source blank, by Created By), as of 2 Dec 2026 14:49 JST. Emails count contacts only. Daily = SF TODAY, weekly = SF THIS WEEK (Sun 29 Nov–Sat 5 Dec), monthly = THIS MONTH, quarterly = THIS QUARTER. Weekly can exceed monthly because the week started in November. refresh.py overlays snapshot data on top when sf_activity.csv is present.",
- "activity_as_of": "2026-12-02T14:49:00+09:00",
+ "_comment": "Prospecting, Calls and Emails from Jake's Salesforce reports All Calls, All Emails Sent (CONTACTS), plus CA Prospects (Manager Approval = True, Most Recent Lead Source blank, by Created By), as of 2 Dec 2026 14:49 JST. Emails count contacts only. Bookings count fresh bookings by Created Date (non-inbound first demos), matching the Salesforce CA Japan Activity Dashboard (Real-Time), as of 2 Dec 2026 15:06 JST. Daily = SF TODAY, weekly = SF THIS WEEK (Sun 29 Nov–Sat 5 Dec), monthly = THIS MONTH, quarterly = THIS QUARTER. Weekly can exceed monthly because the week started in November. refresh.py overlays snapshot data on top when sf_activity.csv is present.",
+ "activity_as_of": "2026-12-02T15:06:00+09:00",
  "successful_goal_per_rep": {
   "daily": null,
   "weekly": null,
@@ -21,13 +21,13 @@
      "Prospecting": 8,
      "Calls": 0,
      "Emails": 9,
-     "Bookings": 2
+     "Bookings": 1
     },
     "monthly": {
      "Prospecting": 2,
      "Calls": 0,
      "Emails": 4,
-     "Bookings": 2
+     "Bookings": 1
     },
     "quarterly": {
      "Prospecting": 285,
@@ -50,19 +50,19 @@
      "Prospecting": 0,
      "Calls": 0,
      "Emails": 3,
-     "Bookings": 1
+     "Bookings": 2
     },
     "weekly": {
      "Prospecting": 2,
      "Calls": 0,
      "Emails": 13,
-     "Bookings": 7
+     "Bookings": 5
     },
     "monthly": {
      "Prospecting": 2,
      "Calls": 0,
      "Emails": 13,
-     "Bookings": 8
+     "Bookings": 4
     },
     "quarterly": {
      "Prospecting": 341,
