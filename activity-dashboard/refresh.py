@@ -229,12 +229,12 @@ if bk:
         n = FULL.get(r["rep"], r["rep"])
         if n not in TEAM: continue
         dd = dt.date.fromisoformat(r["booked_date"][:10])
-        blines.append(f'  {{ id: {js(r.get("booking_id") or f"b{i}")}, rep: {js(n)}, when: {js(DOW[dd.weekday()] + " " + short(dd))}, ranges: {js(booking_ranges(dd))}, report: "00OPH00000BFcrR2AT" }},')
+        blines.append(f'  {{ id: {js(r.get("booking_id") or f"b{i}")}, rep: {js(n)}, when: {js(DOW[dd.weekday()] + " " + short(dd))}, ranges: {js(booking_ranges(dd))}, report: "00OPH00000BFcrR2AT", account: {js(r.get("account") or "")}, source: {js(r.get("source") or "")} }},')
 else:
     for b in base["bookings"]:
         if b["rep"] in TEAM:
             rg = booking_ranges(dt.date.fromisoformat(b["booked_date"]))
-            blines.append(f'  {{ id: {js(b["id"])}, rep: {js(b["rep"])}, when: {js(b["when"])}, ranges: {js(rg).replace(chr(34)+","+chr(34), chr(34)+", "+chr(34))}, report: {js(b["report"])} }},')
+            blines.append(f'  {{ id: {js(b["id"])}, rep: {js(b["rep"])}, when: {js(b["when"])}, ranges: {js(rg).replace(chr(34)+","+chr(34), chr(34)+", "+chr(34))}, report: {js(b["report"])}, account: {js(b.get("account") or "")}, source: {js(b.get("source") or "")} }},')
 src = sub1(r"const BOOKINGS: Booking\[\] = \[.*?\n\];", lambda _: "const BOOKINGS: Booking[] = [\n" + "\n".join(blines) + "\n];", src, "BOOKINGS")
 
 # ---------- MEETINGS (Gong) ----------

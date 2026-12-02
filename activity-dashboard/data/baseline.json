@@ -1,6 +1,6 @@
 {
- "_comment": "Prospecting, Calls and Emails from Jake's Salesforce reports All Calls, All Emails Sent (CONTACTS), plus CA Prospects (Manager Approval = True, Most Recent Lead Source blank, by Created By), as of 2 Dec 2026 14:49 JST. Emails count contacts only. Bookings count fresh bookings by Created Date (non-inbound first demos), matching the Salesforce CA Japan Activity Dashboard (Real-Time), as of 2 Dec 2026 15:06 JST. Daily = SF TODAY, weekly = SF THIS WEEK (Sun 29 Nov–Sat 5 Dec), monthly = THIS MONTH, quarterly = THIS QUARTER. Yuji's weekly bookings stay at 5: that count includes the 30 Nov booking, which is in this week and not in December. refresh.py overlays snapshot data on top when sf_activity.csv is present.",
- "activity_as_of": "2026-12-02T15:06:00+09:00",
+ "_comment": "Prospecting, calls, emails and bookings from the Salesforce CA Japan Activity Dashboard (Real-Time), as of 2 Dec 2026 19:55 JST. Emails count contacts only. Bookings count fresh bookings by Created Date (non-inbound first demos). Calls are answered calls. Daily = SF TODAY, weekly = SF THIS WEEK (Sun 29 Nov–Sat 5 Dec), monthly = THIS MONTH, quarterly = THIS QUARTER. Yuji's week is 6 and December is 5: the 30 Nov Fujikyuko booking is in this week and not in December. refresh.py overlays snapshot data on top when sf_activity.csv is present.",
+ "activity_as_of": "2026-12-02T19:55:00+09:00",
  "successful_goal_per_rep": {
   "daily": null,
   "weekly": null,
@@ -12,27 +12,27 @@
    "name": "Younkyung",
    "v": {
     "daily": {
-     "Prospecting": 0,
-     "Calls": 0,
-     "Emails": 1,
+     "Prospecting": 2,
+     "Calls": 8,
+     "Emails": 7,
      "Bookings": 0
     },
     "weekly": {
-     "Prospecting": 8,
-     "Calls": 0,
-     "Emails": 9,
+     "Prospecting": 10,
+     "Calls": 8,
+     "Emails": 15,
      "Bookings": 1
     },
     "monthly": {
-     "Prospecting": 2,
-     "Calls": 0,
-     "Emails": 4,
+     "Prospecting": 4,
+     "Calls": 8,
+     "Emails": 10,
      "Bookings": 1
     },
     "quarterly": {
-     "Prospecting": 285,
-     "Calls": 81,
-     "Emails": 513,
+     "Prospecting": 327,
+     "Calls": 82,
+     "Emails": 518,
      "Bookings": 18
     }
    },
@@ -50,25 +50,25 @@
      "Prospecting": 0,
      "Calls": 0,
      "Emails": 3,
-     "Bookings": 2
+     "Bookings": 3
     },
     "weekly": {
      "Prospecting": 2,
      "Calls": 0,
      "Emails": 13,
-     "Bookings": 5
+     "Bookings": 6
     },
     "monthly": {
      "Prospecting": 2,
      "Calls": 0,
-     "Emails": 13,
-     "Bookings": 4
+     "Emails": 3,
+     "Bookings": 5
     },
     "quarterly": {
-     "Prospecting": 341,
-     "Calls": 26,
-     "Emails": 689,
-     "Bookings": 21
+     "Prospecting": 951,
+     "Calls": 15,
+     "Emails": 684,
+     "Bookings": 22
     }
    },
    "successful": {
@@ -90,7 +90,7 @@
     "weekly": {
      "Prospecting": 0,
      "Calls": 0,
-     "Emails": 1,
+     "Emails": 4,
      "Bookings": 1
     },
     "monthly": {
@@ -100,9 +100,9 @@
      "Bookings": 1
     },
     "quarterly": {
-     "Prospecting": 283,
-     "Calls": 14,
-     "Emails": 679,
+     "Prospecting": 418,
+     "Calls": 11,
+     "Emails": 674,
      "Bookings": 21
     }
    },
@@ -135,7 +135,7 @@
      "Bookings": 0
     },
     "quarterly": {
-     "Prospecting": 0,
+     "Prospecting": 16,
      "Calls": 0,
      "Emails": 2,
      "Bookings": 0
@@ -151,54 +151,84 @@
  ],
  "bookings": [
   {
-   "id": "yk1",
-   "rep": "Younkyung",
-   "booked_date": "2026-12-01",
-   "when": "Tue 1 Dec",
-   "account": null,
-   "source": null,
-   "fresh": true,
-   "report": "00OPH00000BEWMg2AP"
-  },
-  {
-   "id": "yu1",
-   "rep": "Yuji",
-   "booked_date": "2026-12-01",
-   "when": "Tue 1 Dec",
-   "account": null,
-   "source": null,
-   "fresh": true,
-   "report": "00OPH00000BEWMg2AP"
-  },
-  {
-   "id": "yu2",
-   "rep": "Yuji",
-   "booked_date": "2026-12-01",
-   "when": "Tue 1 Dec",
-   "account": null,
-   "source": null,
-   "fresh": true,
-   "report": "00OPH00000BEWMg2AP"
-  },
-  {
-   "id": "yu3",
+   "id": "yu-fuji-1130",
    "rep": "Yuji",
    "booked_date": "2026-11-30",
-   "when": "29–30 Nov (after the 17:06 read on 30 Nov)",
-   "account": null,
-   "source": null,
+   "when": "Mon 30 Nov",
+   "account": "Fujikyuko Co.",
+   "source": "Email",
    "fresh": true,
    "report": "00OPH00000BFcrR2AT"
   },
   {
-   "id": "no1",
+   "id": "yu-aiful",
+   "rep": "Yuji",
+   "booked_date": "2026-12-01",
+   "when": "Tue 1 Dec",
+   "account": "Muninova Corporation (Aiful)",
+   "source": "Email",
+   "fresh": true,
+   "report": "00OPH00000BFcrR2AT"
+  },
+  {
+   "id": "yu-fuji-1201",
+   "rep": "Yuji",
+   "booked_date": "2026-12-01",
+   "when": "Tue 1 Dec",
+   "account": "Fujikyuko Co.",
+   "source": "Email",
+   "fresh": true,
+   "report": "00OPH00000BFcrR2AT"
+  },
+  {
+   "id": "yu-yonex",
+   "rep": "Yuji",
+   "booked_date": "2026-12-02",
+   "when": "Wed 2 Dec",
+   "account": "YONEX",
+   "source": "Email",
+   "fresh": true,
+   "report": "00OPH00000BEWMg2AP"
+  },
+  {
+   "id": "yu-gapo",
+   "rep": "Yuji",
+   "booked_date": "2026-12-02",
+   "when": "Wed 2 Dec",
+   "account": "GAPO | DJI Japan",
+   "source": "Email",
+   "fresh": true,
+   "report": "00OPH00000BEWMg2AP"
+  },
+  {
+   "id": "yu-shibuya",
+   "rep": "Yuji",
+   "booked_date": "2026-12-02",
+   "when": "Wed 2 Dec",
+   "account": "SHIBUYA109 ENTERTAINMENT",
+   "source": "Email",
+   "fresh": true,
+   "report": "00OPH00000BEWMg2AP"
+  },
+  {
+   "id": "yk-kitamura",
+   "rep": "Younkyung",
+   "booked_date": "2026-12-01",
+   "when": "Tue 1 Dec",
+   "account": "Kitamura Co. ltd",
+   "source": "Email",
+   "fresh": true,
+   "report": "00OPH00000BFcrR2AT"
+  },
+  {
+   "id": "no-tkp",
    "rep": "Norihide",
    "booked_date": "2026-12-01",
    "when": "Tue 1 Dec",
-   "account": null,
-   "source": null,
+   "account": "TKP Corporation",
+   "source": "Email",
    "fresh": true,
-   "report": "00OPH00000BEWMg2AP"
+   "report": "00OPH00000BFcrR2AT"
   }
  ],
  "monthly_targets_per_rep": {

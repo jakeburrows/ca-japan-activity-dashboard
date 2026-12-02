@@ -1,9 +1,10 @@
 {
- "activity_as_of": "2026-12-02T15:06:00+09:00",
- "snapshot_pulled_at": "2026-12-02T12:12:00+09:00",
- "ran_at": "2026-12-02T15:09:05.173031+09:00",
+ "activity_as_of": "2026-12-02T19:55:00+09:00",
+ "snapshot_pulled_at": "2026-12-02T19:55:00+09:00",
+ "ran_at": "2026-12-02T19:55:00+09:00",
  "app_changed": true,
- "meetings": 26,
+ "meetings": 30,
+ "source": "Salesforce dashboard and Gong in the browser, signed in as Jake Burrows. Not a snapshot refresh.",
  "trend_days": [
   "18 Nov",
   "19 Nov",
@@ -19,10 +20,10 @@
  ],
  "missing_snapshot_columns": [
   "per-rep activity counts incl. successful calls (sf_activity.csv: read_at, rep, range, prospects, calls, emails, successful_calls, bookings)",
-  "booking account/type (sf_bookings.csv: booking_id, rep, booked_date, account, contact_title, source, meeting_type)",
-  "email subjects (sf_emails.csv: date, rep, account, subject)"
+  "email subjects typed into buckets (sf_emails.csv: date, rep, account, subject)"
  ],
  "warnings": [
-  "manifest gong_ok=false; using gong_calls.json as pulled (29 rows)"
+  "This read was taken in the browser. There is still no separate successful-calls column.",
+  "Gong calls whose owner is not one of the four reps were left out (4 calls)."
  ]
 }

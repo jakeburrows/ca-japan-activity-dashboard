@@ -22,7 +22,7 @@ const v = (p: number, c: number, e: number, b: number): Vals => ({ Prospecting: 
 
 interface RangeInfo { label: string; window: string; frac: number; min: Vals; aim: Vals }
 const RANGES: Record<PaceRange, RangeInfo> = {
-  daily: { label: "daily", window: "Wed 2 Dec 2026, full day (read about 15:06 JST)", frac: 1, min: v(4.35, 4.35, 8.7, 0.43), aim: v(4.35, 4.35, 8.7, 0.43) },
+  daily: { label: "daily", window: "Wed 2 Dec 2026 (read 19:55 JST)", frac: 1, min: v(4.35, 4.35, 8.7, 0.43), aim: v(4.35, 4.35, 8.7, 0.43) },
   weekly: { label: "weekly", window: "Sun 29 Nov–Sat 5 Dec 2026, after 3 of 5 workdays", frac: 3 / 5, min: v(22.65, 22.65, 45.31, 2.27), aim: v(22.65, 22.65, 45.31, 2.27) },
   monthly: { label: "monthly", window: "December 2026, after 2 of 23 workdays", frac: 2 / 23, min: v(100, 100, 200, 10), aim: v(100, 100, 200, 10) },
   quarterly: { label: "quarterly", window: "Oct–Dec 2026, after 42 of 63 workdays", frac: 42 / 63, min: v(300, 300, 600, 30), aim: v(300, 300, 600, 30) },
@@ -32,10 +32,10 @@ const RANGES: Record<PaceRange, RangeInfo> = {
 const MONTHLY_TARGETS: Vals = v(100, 100, 200, 10);
 
 const RANGE_NOTES: Record<PaceRange, string[]> = {
-  daily: ["Prospecting, Calls and Emails numbers are from the Salesforce reports All Calls, All Emails Sent (CONTACTS), plus CA Prospects (Manager Approval = True, Lead Source blank), as of 2 Dec 2026 14:49 JST. Emails count contacts only. Bookings count fresh bookings by Created Date (non-inbound first demos), matching the Salesforce CA Japan Activity dashboard, as of 2 Dec 2026 15:06 JST."],
-  weekly: ["Prospecting, Calls and Emails numbers are from the Salesforce reports All Calls, All Emails Sent (CONTACTS), plus CA Prospects (Manager Approval = True, Lead Source blank), as of 2 Dec 2026 14:49 JST. Emails count contacts only. Bookings count fresh bookings by Created Date (non-inbound first demos), matching the Salesforce CA Japan Activity dashboard, as of 2 Dec 2026 15:06 JST.", "Weekly can exceed monthly because this week is Sun 29 Nov–Sat 5 Dec. Yuji's weekly 5 is the week count: it includes the 30 Nov booking, and that booking is in this week but not in December."],
-  monthly: ["Prospecting, Calls and Emails numbers are from the Salesforce reports All Calls, All Emails Sent (CONTACTS), plus CA Prospects (Manager Approval = True, Lead Source blank), as of 2 Dec 2026 14:49 JST. Emails count contacts only. Bookings count fresh bookings by Created Date (non-inbound first demos), matching the Salesforce CA Japan Activity dashboard, as of 2 Dec 2026 15:06 JST.", "Weekly can exceed monthly because this week is Sun 29 Nov–Sat 5 Dec. Yuji's weekly 5 is the week count: it includes the 30 Nov booking, and that booking is in this week but not in December."],
-  quarterly: ["Prospecting, Calls and Emails numbers are from the Salesforce reports All Calls, All Emails Sent (CONTACTS), plus CA Prospects (Manager Approval = True, Lead Source blank), as of 2 Dec 2026 14:49 JST. Emails count contacts only. Bookings count fresh bookings by Created Date (non-inbound first demos), matching the Salesforce CA Japan Activity dashboard, as of 2 Dec 2026 15:06 JST. Assumes calendar Q4 (Oct–Dec); JP holidays deducted from the workdays.", "Quarter goal = monthly target per rep × 3."],
+  daily: ["Prospecting, Calls and Emails numbers are from the Salesforce reports All Calls, All Emails Sent (CONTACTS), plus CA Prospects (Manager Approval = True, Lead Source blank), as of 2 Dec 2026 19:55 JST. Emails count contacts only. Bookings count fresh bookings by Created Date (non-inbound first demos), matching the Salesforce CA Japan Activity dashboard, as of 2 Dec 2026 19:55 JST."],
+  weekly: ["Prospecting, Calls and Emails numbers are from the Salesforce reports All Calls, All Emails Sent (CONTACTS), plus CA Prospects (Manager Approval = True, Lead Source blank), as of 2 Dec 2026 19:55 JST. Emails count contacts only. Bookings count fresh bookings by Created Date (non-inbound first demos), matching the Salesforce CA Japan Activity dashboard, as of 2 Dec 2026 19:55 JST.", "Weekly can exceed monthly because this week is Sun 29 Nov–Sat 5 Dec. Yuji's week is 6 and December is 5: the 30 Nov Fujikyuko booking is in this week and not in December."],
+  monthly: ["Prospecting, Calls and Emails numbers are from the Salesforce reports All Calls, All Emails Sent (CONTACTS), plus CA Prospects (Manager Approval = True, Lead Source blank), as of 2 Dec 2026 19:55 JST. Emails count contacts only. Bookings count fresh bookings by Created Date (non-inbound first demos), matching the Salesforce CA Japan Activity dashboard, as of 2 Dec 2026 19:55 JST.", "Weekly can exceed monthly because this week is Sun 29 Nov–Sat 5 Dec. Yuji's week is 6 and December is 5: the 30 Nov Fujikyuko booking is in this week and not in December."],
+  quarterly: ["Prospecting, Calls and Emails numbers are from the Salesforce reports All Calls, All Emails Sent (CONTACTS), plus CA Prospects (Manager Approval = True, Lead Source blank), as of 2 Dec 2026 19:55 JST. Emails count contacts only. Bookings count fresh bookings by Created Date (non-inbound first demos), matching the Salesforce CA Japan Activity dashboard, as of 2 Dec 2026 19:55 JST. Assumes calendar Q4 (Oct–Dec); JP holidays deducted from the workdays.", "Quarter goal = monthly target per rep × 3."],
 };
 
 interface Rep { name: RepName; leave: boolean; v: Record<PaceRange, Vals>; nov: Vals; callsWeekly: (number | null)[] }
@@ -43,16 +43,16 @@ interface Rep { name: RepName; leave: boolean; v: Record<PaceRange, Vals>; nov: 
 const HIST_WEEKS = ["7/12", "7/19", "7/26", "8/2", "8/9", "8/16", "8/23", "8/30", "9/6", "9/13", "9/20", "9/27", "10/4"];
 
 const REPS: Rep[] = [
-  { name: "Younkyung", leave: false, v: { daily: v(0, 0, 1, 0), weekly: v(8, 0, 9, 1), monthly: v(2, 0, 4, 1), quarterly: v(285, 81, 513, 18) }, nov: v(98, 28, 122, 7), callsWeekly: [45, 18, 1, 60, null, 57, 67, 33, 32, 26, null, 0, 26] },
-  { name: "Yuji", leave: false, v: { daily: v(0, 0, 3, 2), weekly: v(2, 0, 13, 5), monthly: v(2, 0, 13, 4), quarterly: v(341, 26, 689, 21) }, nov: v(168, 15, 456, 10), callsWeekly: [1, 1, 0, 0, null, 0, 1, 0, 3, 0, null, 2, 0] },
-  { name: "Norihide", leave: false, v: { daily: v(0, 0, 0, 0), weekly: v(0, 0, 1, 1), monthly: v(0, 0, 0, 1), quarterly: v(283, 14, 679, 21) }, nov: v(120, 1, 292, 9), callsWeekly: [1, 1, 0, 3, null, 0, 0, 5, 0, 1, null, 2, 7] },
-  { name: "Ayumi", leave: false, v: { daily: v(0, 0, 2, 0), weekly: v(0, 0, 2, 0), monthly: v(0, 0, 2, 0), quarterly: v(0, 0, 2, 0) }, nov: v(0, 0, 0, 0), callsWeekly: [1, 0, 0, 0, null, 0, 0, 0, 2, 0, null, 0, 0] },
+  { name: "Younkyung", leave: false, v: { daily: v(2, 8, 7, 0), weekly: v(10, 8, 15, 1), monthly: v(4, 8, 10, 1), quarterly: v(327, 82, 518, 18) }, nov: v(98, 28, 122, 7), callsWeekly: [45, 18, 1, 60, null, 57, 67, 33, 32, 26, null, 0, 26] },
+  { name: "Yuji", leave: false, v: { daily: v(0, 0, 3, 3), weekly: v(2, 0, 13, 6), monthly: v(2, 0, 3, 5), quarterly: v(951, 15, 684, 22) }, nov: v(168, 15, 456, 10), callsWeekly: [1, 1, 0, 0, null, 0, 1, 0, 3, 0, null, 2, 0] },
+  { name: "Norihide", leave: false, v: { daily: v(0, 0, 0, 0), weekly: v(0, 0, 4, 1), monthly: v(0, 0, 0, 1), quarterly: v(418, 11, 674, 21) }, nov: v(120, 1, 292, 9), callsWeekly: [1, 1, 0, 3, null, 0, 0, 5, 0, 1, null, 2, 7] },
+  { name: "Ayumi", leave: false, v: { daily: v(0, 0, 2, 0), weekly: v(0, 0, 2, 0), monthly: v(0, 0, 2, 0), quarterly: v(16, 0, 2, 0) }, nov: v(0, 0, 0, 0), callsWeekly: [1, 0, 0, 0, null, 0, 0, 0, 2, 0, null, 0, 0] },
 ];
 
 // Daily reads from the activity routine's dashboard log (last read of each workday, about 17:00 JST; 19 Nov last read 14:07). 23 Nov holiday (勤労感謝の日): empty slot, not 0. 1 Dec uses tonight's 19:55 read.
 const DAYS = ["18 Nov", "19 Nov", "20 Nov", "23 Nov", "24 Nov", "25 Nov", "26 Nov", "27 Nov", "30 Nov", "1 Dec", "2 Dec"];
 const DAY_DATES: string[] = ["2026-11-18", "2026-11-19", "2026-11-20", "2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27", "2026-11-30", "2026-12-01", "2026-12-02"];
-const BUILD_INFO = { monthLabel: "December 2026", monthWorkdays: 23, today: "2026-12-02", weekStart: "2026-11-29", activityAsOf: "2026-12-02T15:06:00+09:00", activityLabel: "2 Dec 15:06", snapshotPulledAt: "2026-12-02T12:12:00+09:00", sfOk: true, gongOk: false };
+const BUILD_INFO = { monthLabel: "December 2026", monthWorkdays: 23, today: "2026-12-02", weekStart: "2026-11-29", activityAsOf: "2026-12-02T19:55:00+09:00", activityLabel: "2 Dec 19:55", snapshotPulledAt: "2026-12-02T19:55:00+09:00", sfOk: true, gongOk: true };
 type DailyMetric = "Calls" | "Emails" | "Bookings";
 const N = null;
 const DAILY: Record<RepName, Record<DailyMetric, (number | null)[]>> = {
@@ -63,44 +63,51 @@ const DAILY: Record<RepName, Record<DailyMetric, (number | null)[]>> = {
 };
 const sumN = (a: (number | null)[]): number => a.reduce((s: number, x: number | null) => s + (x ?? 0), 0);
 
-interface Booking { id: string; rep: RepName; when: string; ranges: PaceRange[]; report: string }
+interface Booking { id: string; rep: RepName; when: string; ranges: PaceRange[]; report: string; account: string; source: string }
 const BOOKINGS: Booking[] = [
-  { id: "yk1", rep: "Younkyung", when: "Tue 1 Dec", ranges: ["weekly", "monthly", "quarterly"], report: "00OPH00000BEWMg2AP" },
-  { id: "yu1", rep: "Yuji", when: "Tue 1 Dec", ranges: ["weekly", "monthly", "quarterly"], report: "00OPH00000BEWMg2AP" },
-  { id: "yu2", rep: "Yuji", when: "Tue 1 Dec", ranges: ["weekly", "monthly", "quarterly"], report: "00OPH00000BEWMg2AP" },
-  { id: "yu3", rep: "Yuji", when: "29–30 Nov (after the 17:06 read on 30 Nov)", ranges: ["weekly", "quarterly"], report: "00OPH00000BFcrR2AT" },
-  { id: "no1", rep: "Norihide", when: "Tue 1 Dec", ranges: ["weekly", "monthly", "quarterly"], report: "00OPH00000BEWMg2AP" },
+  { id: "yu-fuji-1130", rep: "Yuji", when: "Mon 30 Nov", ranges: ["weekly", "quarterly"], report: "00OPH00000BFcrR2AT", account: "Fujikyuko Co.", source: "Email" },
+  { id: "yu-aiful", rep: "Yuji", when: "Tue 1 Dec", ranges: ["weekly", "monthly", "quarterly"], report: "00OPH00000BFcrR2AT", account: "Muninova Corporation (Aiful)", source: "Email" },
+  { id: "yu-fuji-1201", rep: "Yuji", when: "Tue 1 Dec", ranges: ["weekly", "monthly", "quarterly"], report: "00OPH00000BFcrR2AT", account: "Fujikyuko Co.", source: "Email" },
+  { id: "yu-yonex", rep: "Yuji", when: "Wed 2 Dec", ranges: ["daily", "weekly", "monthly", "quarterly"], report: "00OPH00000BEWMg2AP", account: "YONEX", source: "Email" },
+  { id: "yu-gapo", rep: "Yuji", when: "Wed 2 Dec", ranges: ["daily", "weekly", "monthly", "quarterly"], report: "00OPH00000BEWMg2AP", account: "GAPO | DJI Japan", source: "Email" },
+  { id: "yu-shibuya", rep: "Yuji", when: "Wed 2 Dec", ranges: ["daily", "weekly", "monthly", "quarterly"], report: "00OPH00000BEWMg2AP", account: "SHIBUYA109 ENTERTAINMENT", source: "Email" },
+  { id: "yk-kitamura", rep: "Younkyung", when: "Tue 1 Dec", ranges: ["weekly", "monthly", "quarterly"], report: "00OPH00000BFcrR2AT", account: "Kitamura Co. ltd", source: "Email" },
+  { id: "no-tkp", rep: "Norihide", when: "Tue 1 Dec", ranges: ["weekly", "monthly", "quarterly"], report: "00OPH00000BFcrR2AT", account: "TKP Corporation", source: "Email" },
 ];
 
 interface Meeting { id: string; rep: RepName; date: string; time: string; account: string; title: string; stage: Stage; others: string; callId: string }
-// Gong calls, last 14 days, converted from PT to JST (+17 h). Stage inferred from the call title.
+// Gong calls from 18 Nov through 2 Dec 2026, times as shown in Gong (JST). Owner is one of the four reps. Stage inferred from the call title.
 const MEETINGS: Meeting[] = [
-  { id: "g1", rep: "Younkyung", date: "2026-12-02", time: "2 Dec 09:30", account: "PlatinumGames", title: "<H/O> PlatinumGames", stage: "Other", others: "+6", callId: "7565491575956299301" },
-  { id: "g2", rep: "Younkyung", date: "2026-12-01", time: "1 Dec 14:00", account: "[CA Freeze] Pia Corporation", title: "【Meltwater】 ぴあ様 打ち合わせのご案内", stage: "Intro / meeting", others: "+3", callId: "241694802692835934" },
-  { id: "g3", rep: "Younkyung", date: "2026-12-01", time: "1 Dec 11:00", account: "Everidge Co., Ltd.", title: "【Meltwater】 エバーリッジ様 打ち合わせのご案内", stage: "Intro / meeting", others: "+3", callId: "3223524067071112113" },
-  { id: "g4", rep: "Younkyung", date: "2026-11-30", time: "30 Nov 11:00", account: "Central Japan International Airport (Centrair)", title: "【Meltwater】 中部国際空港 様｜広報・CS部門横断での活用方法に関するご相談について", stage: "Intro / meeting", others: "+4", callId: "4333379939943398926" },
-  { id: "g5", rep: "Younkyung", date: "2026-11-27", time: "27 Nov 12:00", account: "Shiba Park Hotel", title: "【Meltwater】 芝パークホテル 様 トライアル中間評価について", stage: "Trial", others: "+7", callId: "4349209293458554573" },
-  { id: "g6", rep: "Younkyung", date: "2026-11-26", time: "26 Nov 14:00", account: "inglewood Co., Ltd.", title: "【Meltwater】 イングリウッド様 プランのご案内・今後の流れについて", stage: "Proposal", others: "+2", callId: "3795623817812965301" },
-  { id: "g7", rep: "Younkyung", date: "2026-11-26", time: "26 Nov 11:00", account: "JASRAC", title: "【Meltwater】 日本音楽著作権協会様 打ち合わせのご案内", stage: "Intro / meeting", others: "+3", callId: "6319255558365561228" },
-  { id: "g8", rep: "Younkyung", date: "2026-11-25", time: "25 Nov 11:00", account: "Moomoo Securities Japan", title: "【Meltwater】 moomoo証券様 打ち合わせのご案内", stage: "Intro / meeting", others: "+7", callId: "4819591298278746536" },
-  { id: "g9", rep: "Younkyung", date: "2026-11-20", time: "20 Nov 11:00", account: "Kakaku.com, Inc.", title: "【Meltwater】 カカクコム様 オンボーディングのご案内", stage: "Onboarding", others: "+11", callId: "3371001556080490301" },
-  { id: "g10", rep: "Younkyung", date: "2026-11-19", time: "19 Nov 14:00", account: "Shiba Park Hotel", title: "【Meltwater】 芝パークホテル様 トライアルご利用に向けて", stage: "Trial", others: "+3", callId: "1761774923980057351" },
-  { id: "g11", rep: "Yuji", date: "2026-12-02", time: "2 Dec 11:00", account: "FUJI YAKUHIN CO., LTD (Tier 3 - Pharmaceuticals)", title: "<Demo>FUJI YAKUHIN", stage: "Demo", others: "+1", callId: "2429995828177949160" },
-  { id: "g12", rep: "Yuji", date: "2026-12-01", time: "1 Dec 16:00", account: "YONEX (Tier 1 - Sports)", title: "<Demo>YONEX", stage: "Demo", others: "+2", callId: "4753758706789376978" },
-  { id: "g13", rep: "Yuji", date: "2026-12-01", time: "1 Dec 14:00", account: "Muninova Corporation (Aiful) (Tier 1 - BFSI)", title: "<Demo>AIFUL CORPORATION", stage: "Demo", others: "+6", callId: "4482745152249167885" },
-  { id: "g14", rep: "Yuji", date: "2026-11-30", time: "30 Nov 11:00", account: "Niwaka", title: "<Trial 総評 MTG>株式会社 俄", stage: "Trial", others: "+2", callId: "7741790303827265412" },
-  { id: "g15", rep: "Yuji", date: "2026-11-26", time: "26 Nov 14:00", account: "株式会社ストームレーベルズ", title: "<Q&Aセッション>株式会社ストームレーベルズ", stage: "Q&A", others: "+1", callId: "3617042361302708794" },
-  { id: "g16", rep: "Yuji", date: "2026-11-25", time: "25 Nov 16:00", account: "Wacoal Corporation (Tier 2 - Personal & Household)", title: "<Demo>Wacoal", stage: "Demo", others: "+5", callId: "3345210442374914657" },
-  { id: "g17", rep: "Yuji", date: "2026-11-19", time: "19 Nov 14:00", account: "HARIBO Japan", title: "<Onboarding MTG>Haribo Japan", stage: "Onboarding", others: "+7", callId: "3500482592352105870" },
-  { id: "g18", rep: "Yuji", date: "2026-11-19", time: "19 Nov 11:00", account: "Animate Ltd.", title: "<Trial Q&Aセッション>Animate Ltd.", stage: "Trial", others: "+11", callId: "8003212460790351733" },
-  { id: "g19", rep: "Norihide", date: "2026-12-01", time: "1 Dec 09:00", account: "FM Nack5", title: "<trial-中間> 株式会社 FM NACK5 様", stage: "Trial", others: "+4", callId: "2373380484898219367" },
-  { id: "g20", rep: "Norihide", date: "2026-11-27", time: "27 Nov 15:00", account: "株式会社ジャパン・プロゴルフツアー", title: "株式会社ジャパン・プロゴルフツアー 様 × Meltwater Japan", stage: "Intro / meeting", others: "+1", callId: "8156686587145029592" },
-  { id: "g21", rep: "Norihide", date: "2026-11-26", time: "26 Nov 15:00", account: "FM Nack5", title: "<trial-kickoff> 株式会社 FM NACK5 様", stage: "Trial", others: "+1", callId: "38929588455406827" },
-  { id: "g22", rep: "Norihide", date: "2026-11-25", time: "25 Nov 15:00", account: "SEED Co.,Ltd.", title: "株式会社シード 様 × Meltwter Japan", stage: "Intro / meeting", others: "+3", callId: "4184517097327524638" },
-  { id: "g23", rep: "Norihide", date: "2026-11-20", time: "20 Nov 15:00", account: "JAC Recruitment", title: "株式会社JACリクルートメント 様 × Meltwater Japan", stage: "Intro / meeting", others: "+2", callId: "7399520684203038466" },
+  { id: "g1", rep: "Yuji", date: "2026-12-02", time: "2 Dec 16:30", account: "【Big Bet】Milbon Co, Ltd", title: "<Demo>Milbon Co., Ltd.", stage: "Demo", others: "+6", callId: "6187942593172024848" },
+  { id: "g2", rep: "Younkyung", date: "2026-12-02", time: "2 Dec 14:00", account: "Biko", title: "【Meltwater】 美工様 トライアルご利用に向けて", stage: "Trial", others: "+4", callId: "1661066745835126070" },
+  { id: "g3", rep: "Yuji", date: "2026-12-02", time: "2 Dec 14:00", account: "Animate Ltd.", title: "<今後の流れ・プランについて>Animate Ltd.", stage: "Proposal", others: "+8", callId: "4042151793742615959" },
+  { id: "g4", rep: "Yuji", date: "2026-12-02", time: "2 Dec 11:00", account: "【Tier 3 - Pharmaceuticals】FUJI YAKUHIN CO., LTD", title: "<Demo>FUJI YAKUHIN", stage: "Demo", others: "+1", callId: "2429995828177949160" },
+  { id: "g5", rep: "Younkyung", date: "2026-12-02", time: "2 Dec 09:30", account: "Associate", title: "<H/O> PlatinumGames", stage: "Other", others: "+6", callId: "7565491575956299301" },
+  { id: "g6", rep: "Yuji", date: "2026-12-01", time: "1 Dec 16:00", account: "【Tier 1 - Sports】YONEX", title: "<Demo>YONEX", stage: "Demo", others: "+2", callId: "4753758706789376978" },
+  { id: "g7", rep: "Younkyung", date: "2026-12-01", time: "1 Dec 14:00", account: "[CA Freeze] Pia Corporation", title: "【Meltwater】 ぴあ様 打ち合わせのご案内", stage: "Intro / meeting", others: "+3", callId: "241694802692835934" },
+  { id: "g8", rep: "Yuji", date: "2026-12-01", time: "1 Dec 14:00", account: "【Tier 1 - BFSI】Muninova Corporation (Aiful)", title: "<Demo>AIFUL CORPORATION", stage: "Demo", others: "+6", callId: "4482745152249167885" },
+  { id: "g9", rep: "Younkyung", date: "2026-12-01", time: "1 Dec 11:00", account: "Everidge Co., Ltd.", title: "【Meltwater】 エバーリッジ様 打ち合わせのご案内", stage: "Intro / meeting", others: "+3", callId: "3223524067071112113" },
+  { id: "g10", rep: "Norihide", date: "2026-12-01", time: "1 Dec 09:00", account: "FM Nack5", title: "<trial-中間> 株式会社 FM NACK5 様", stage: "Trial", others: "+4", callId: "2373380484898219367" },
+  { id: "g11", rep: "Younkyung", date: "2026-11-30", time: "30 Nov 11:00", account: "Central Japan International Airport (Centrair)", title: "【Meltwater】 中部国際空港 様｜広報・CS部門横断での活用方法に関するご相談について", stage: "Intro / meeting", others: "+4", callId: "4333379939943398926" },
+  { id: "g12", rep: "Yuji", date: "2026-11-30", time: "30 Nov 11:00", account: "Niwaka", title: "<Trial 総評 MTG>株式会社 俄", stage: "Trial", others: "+2", callId: "7741790303827265412" },
+  { id: "g13", rep: "Norihide", date: "2026-11-27", time: "27 Nov 15:00", account: "株式会社ジャパン・プロゴルフツアー", title: "株式会社ジャパン・プロゴルフツアー 様 × Meltwater Japan", stage: "Intro / meeting", others: "+1", callId: "8156686587145029592" },
+  { id: "g14", rep: "Younkyung", date: "2026-11-27", time: "27 Nov 12:00", account: "Shiba Park Hotel", title: "【Meltwater】 芝パークホテル 様 トライアル中間評価について", stage: "Trial", others: "+7", callId: "4349209293458554573" },
+  { id: "g15", rep: "Norihide", date: "2026-11-26", time: "26 Nov 15:00", account: "FM Nack5", title: "<trial-kickoff> 株式会社 FM NACK5 様", stage: "Trial", others: "+1", callId: "38929588455406827" },
+  { id: "g16", rep: "Younkyung", date: "2026-11-26", time: "26 Nov 14:00", account: "inglewood Co., Ltd.", title: "【Meltwater】 イングリウッド様 プランのご案内・今後の流れについて", stage: "Proposal", others: "+2", callId: "3795623817812965301" },
+  { id: "g17", rep: "Yuji", date: "2026-11-26", time: "26 Nov 14:00", account: "Account not captured yet", title: "<Q&Aセッション>株式会社ストームレーベルズ", stage: "Q&A", others: "+1", callId: "3617042361302708794" },
+  { id: "g18", rep: "Younkyung", date: "2026-11-26", time: "26 Nov 11:00", account: "The Japanese Society for Rights of Authors, Composers and Publishers (JASRAC)", title: "【Meltwater】 日本音楽著作権協会様 打ち合わせのご案内", stage: "Intro / meeting", others: "+3", callId: "6319255558365561228" },
+  { id: "g19", rep: "Yuji", date: "2026-11-25", time: "25 Nov 16:00", account: "【Tier 2 - Personal & Household】Wacoal Corporation", title: "<Demo>Wacoal", stage: "Demo", others: "+5", callId: "3345210442374914657" },
+  { id: "g20", rep: "Norihide", date: "2026-11-25", time: "25 Nov 15:00", account: "SEED Co.,Ltd.", title: "株式会社シード 様 × Meltwter Japan", stage: "Intro / meeting", others: "+3", callId: "4184517097327524638" },
+  { id: "g21", rep: "Younkyung", date: "2026-11-25", time: "25 Nov 11:00", account: "Moomoo Securities Japan", title: "【Meltwater】 moomoo証券様 打ち合わせのご案内", stage: "Intro / meeting", others: "+7", callId: "4819591298278746536" },
+  { id: "g22", rep: "Norihide", date: "2026-11-20", time: "20 Nov 15:00", account: "JAC Recruitment", title: "株式会社JACリクルートメント 様 × Meltwater Japan", stage: "Intro / meeting", others: "+2", callId: "7399520684203038466" },
+  { id: "g23", rep: "Younkyung", date: "2026-11-20", time: "20 Nov 11:00", account: "Kakaku.com, Inc.", title: "【Meltwater】 カカクコム様 オンボーディングのご案内", stage: "Onboarding", others: "+11", callId: "3371001556080490301" },
   { id: "g24", rep: "Norihide", date: "2026-11-19", time: "19 Nov 15:00", account: "Hokuto Corporation", title: "ホクト株式会社 様 × Meltwater Japan", stage: "Intro / meeting", others: "+2", callId: "3770132222865221242" },
-  { id: "g25", rep: "Norihide", date: "2026-11-19", time: "19 Nov 14:00", account: "FM Nack5", title: "株式会社 FM NACK5 様 × Meltwater Japan", stage: "Intro / meeting", others: "+1", callId: "59503999126037886" },
-  { id: "g26", rep: "Norihide", date: "2026-11-19", time: "19 Nov 11:15", account: "JGC HOLDINGS CORPORATION", title: "JGC 日揮ホールディングス株式会社 様 | trial set up [3rd]", stage: "Trial", others: "+4", callId: "4653765652286376162" },
+  { id: "g25", rep: "Younkyung", date: "2026-11-19", time: "19 Nov 14:00", account: "Shiba Park Hotel", title: "【Meltwater】 芝パークホテル様 トライアルご利用に向けて", stage: "Trial", others: "+3", callId: "1761774923980057351" },
+  { id: "g26", rep: "Yuji", date: "2026-11-19", time: "19 Nov 14:00", account: "HARIBO Japan", title: "<Onboarding MTG>Haribo Japan", stage: "Onboarding", others: "+7", callId: "3500482592352105870" },
+  { id: "g27", rep: "Norihide", date: "2026-11-19", time: "19 Nov 14:00", account: "FM Nack5", title: "株式会社 FM NACK5 様 × Meltwater Japan", stage: "Intro / meeting", others: "+1", callId: "59503999126037886" },
+  { id: "g28", rep: "Norihide", date: "2026-11-19", time: "19 Nov 11:15", account: "Associate", title: "JGC 日揮ホールディングス株式会社 様 | trial set up [3rd]", stage: "Trial", others: "+4", callId: "4653765652286376162" },
+  { id: "g29", rep: "Yuji", date: "2026-11-19", time: "19 Nov 11:00", account: "Animate Ltd.", title: "<Trial Q&Aセッション>Animate Ltd.", stage: "Trial", others: "+11", callId: "8003212460790351733" },
+  { id: "g30", rep: "Norihide", date: "2026-11-18", time: "18 Nov 11:00", account: "Nissan Chemical Industries, Ltd", title: "日産化学株式会社 様 × Meltwater Japan", stage: "Intro / meeting", others: "+1", callId: "3378982288323373864" },
 ];
 function meetingInRange(m: Meeting, r: Range): boolean {
   if (r === "daily") return m.date >= "2026-12-02";
@@ -437,7 +444,7 @@ function buildInsights(range: Range, rep: RepFilter, type: TypeFilter): Insight[
   }
   // (f) data warnings, with (c)
   const warns: string[] = [];
-  warns.push("successful calls not captured yet, so no pace vs 20 a week");
+  warns.push("calls are answered calls; no separate successful-calls figure, so no pace vs 20 a week");
   if (!BUILD_INFO.sfOk) warns.push(`Salesforce figures are the ${BUILD_INFO.activityLabel} reads (snapshot had no SF data)`);
   const ageH = (Date.parse(BUILD_INFO.snapshotPulledAt) - Date.parse(BUILD_INFO.activityAsOf)) / 3600000;
   if (ageH > 12) warns.push(`activity figures are ${Math.round(ageH)}h older than the snapshot`);
@@ -567,7 +574,7 @@ export default function App() {
       width="wide"
       palette={[NAVY, "#B91C1C"]}
     >
-      <Callout lead="Numbers from Salesforce and Gong · refreshed manually 2 Dec 2026 ~15:06 JST" tone="info">Read-only figures from Salesforce reports and Gong.</Callout>
+      <Callout lead="Numbers from Salesforce and Gong · refreshed manually 2 Dec 2026 ~19:55 JST" tone="info">Read-only figures from Salesforce reports and Gong.</Callout>
       <Text>{`Monthly targets per rep: ${MONTHLY_TARGETS.Calls} calls · ${MONTHLY_TARGETS.Prospecting} prospects · ${MONTHLY_TARGETS.Emails} emails · ${MONTHLY_TARGETS.Bookings} outbound bookings. Day and week goals are prorated by JP workdays (${BUILD_INFO.monthLabel}: ${BUILD_INFO.monthWorkdays} workdays, so ${fmt(RANGES.daily.min.Calls)} calls, ${fmt(RANGES.daily.min.Prospecting)} prospects, ${fmt(RANGES.daily.min.Emails)} emails and ${fmt(RANGES.daily.min.Bookings)} bookings a day). Team goal = 4 reps × per-rep goal.`}</Text>
       <Section heading="Insights" id="insights" caption="Computed from the figures on this page; they follow the filters. Click one to jump to its section.">
         <div style={{ width: "100%" }}>
@@ -713,7 +720,7 @@ export default function App() {
           <Fragment>
             {pr ? (
               <div style={{ width: "100%" }}>
-                <div style={{ ...muted, paddingBottom: 6 }}>{meetView === "fresh" ? `${bookingsInRange.length} fresh booking${bookingsInRange.length === 1 ? "" : "s"} for ${whoLabel}. Click one for details.` : `${bookingsInRange.length} booking${bookingsInRange.length === 1 ? "" : "s"} itemised for ${whoLabel}. Click one for details. Account, contact, source and stage are not captured yet.`}</div>
+                <div style={{ ...muted, paddingBottom: 6 }}>{meetView === "fresh" ? `${bookingsInRange.length} fresh booking${bookingsInRange.length === 1 ? "" : "s"} for ${whoLabel}. Click one for details.` : `${bookingsInRange.length} booking${bookingsInRange.length === 1 ? "" : "s"} itemised for ${whoLabel}. Click one for details. Account and source are from the bookings report. Contact title and stage are not on that report.`}</div>
                 {bookingsInRange.length === 0 ? <div style={{ ...muted, padding: "8px 4px" }}>{`No ${meetView === "fresh" ? "fresh " : ""}bookings logged for ${whoLabel} in this range.`}</div> : null}
                 {bookingsInRange.map((b: Booking) => {
                   const open = openItem === b.id;
@@ -722,21 +729,22 @@ export default function App() {
                       <div onClick={() => toggleItem(b.id)} style={rowBtn(open)}>
                         {repLink(b.rep, open ? "▾ " : "▸ ")}
                         <span style={{ color: theme.text.secondary }}>{`Booking ${BOOKINGS.filter((x: Booking) => x.rep === b.rep).indexOf(b) + 1} · ${b.when}`}</span>
-                        <span style={muted}>account not captured yet · no SF record id</span>
+                        <span style={muted}>{b.account ? `${b.account}${b.source ? ` · ${b.source}` : ""}` : "account not captured yet"}</span>
                       </div>
                       {open ? (
                         <div style={{ padding: "8px 4px 12px" }}>
                           <Properties items={meetView === "fresh" ? [
                             { label: "Rep", value: b.rep },
                             { label: "Booked", value: b.when },
-                            { label: "Account", value: "Not captured yet (SF report rows not read)" },
+                            { label: "Account", value: b.account || "Not on the bookings report" },
+                            { label: "Source", value: b.source || "Not on the bookings report" },
                             { label: "Report", value: SF(b.report) },
                           ] : [
                             { label: "Rep", value: b.rep },
                             { label: "Booked", value: b.when },
-                            { label: "Account", value: "Not captured yet (SF report rows not read)" },
-                            { label: "Contact title", value: "Not captured yet" },
-                            { label: "Source", value: "Not captured yet (inbound or outbound)" },
+                            { label: "Account", value: b.account || "Not on the bookings report" },
+                            { label: "Contact title", value: "Not on the bookings report" },
+                            { label: "Source", value: b.source || "Not on the bookings report" },
                             { label: "Opp / stage", value: "Not captured yet" },
                             { label: "Report", value: SF(b.report) },
                           ]} />
@@ -746,7 +754,7 @@ export default function App() {
                   );
                 })}
                 {pr === "quarterly" ? (
-                  <div style={{ ...muted, paddingTop: 8 }}>{`Quarter ${meetView === "fresh" ? "fresh bookings" : "counts"}: ${activeReps.map((r: Rep) => `${r.name} ${r.v.quarterly.Bookings}`).join(", ")}. Tile counts are fresh bookings by Created Date as of 15:06 JST; only some 29 Nov–1 Dec rows are itemised, so the list can be short of the count.`}</div>
+                  <div style={{ ...muted, paddingTop: 8 }}>{`Quarter ${meetView === "fresh" ? "fresh bookings" : "counts"}: ${activeReps.map((r: Rep) => `${r.name} ${r.v.quarterly.Bookings}`).join(", ")}. Tile counts are fresh bookings by Created Date as of 19:55 JST. The list itemises this week's rows (30 Nov–2 Dec). Earlier quarter bookings are counts only, so the list is short of the quarter count.`}</div>
                 ) : null}
               </div>
             ) : bookingTable}
@@ -795,7 +803,7 @@ export default function App() {
           <Text>{`Activity type is ${type}, so the email breakdown is hidden. Set type to All or Emails.`}</Text>
         ) : (
           <Fragment>
-            <Callout tone="warning" lead="Too thin to show a correlation">{`Email subjects and templates were not captured, so emails can't be typed or matched to booked accounts yet. In this view there are ${emailTotal} emails and ${bookTotal} bookings for ${whoLabel}; that is counts only, not a pattern.`}</Callout>
+            <Callout tone="warning" lead="Too thin to show a correlation">{`This week's contact-email subjects were read from Salesforce and are not typed into buckets yet, so emails can't be matched to booked accounts. In this view there are ${emailTotal} emails and ${bookTotal} bookings for ${whoLabel}; that is counts only, not a pattern.`}</Callout>
             <Grid columns={2}>
               <Table
                 columns={["Rep", "Emails", "Bookings", "Email types"]}
@@ -847,7 +855,7 @@ export default function App() {
             <Grid columns={2}>
               <Section heading={`${trendMetric} per workday, ${SPAN}`}>
                 <GroupedBars groups={dailyGroups} height={180} labelEvery={2} />
-                <Text>{`Last read of each workday (about 17:00 JST; 19 Nov 14:07; 1 Dec 19:55).${GAP_TEXT ? ` ${GAP_TEXT}.` : ""} Calls in this chart come from those earlier daily reads, not the 14:49 JST tile refresh.`}</Text>
+                <Text>{`Last read of each workday (about 17:00 JST; 19 Nov 14:07; 1 Dec 19:55).${GAP_TEXT ? ` ${GAP_TEXT}.` : ""} Calls in this chart come from those earlier daily reads, not the 19:55 JST tile refresh.`}</Text>
               </Section>
               {type === "All" || type === "Calls" ? (
                 <Section heading="Calls per week, Jul–Oct 2026">
@@ -878,15 +886,15 @@ export default function App() {
               ] }))} />
             </div>
           </Grid>
-          <Text>November from the 30 Nov 17:06 read (month-to-date columns). December Prospecting, Calls and Emails are month-to-date as of 2 Dec 2026 14:49 JST. December Bookings are fresh bookings by Created Date as of 2 Dec 2026 15:06 JST.</Text>
+          <Text>November from the 30 Nov 17:06 read (month-to-date columns). December prospecting, calls, emails and bookings are the Salesforce dashboard as of 2 Dec 2026 19:55 JST. Bookings are fresh bookings by Created Date.</Text>
         </Section>
       </Section>
 
       <Section heading="Data notes" id="notes" collapsible defaultOpen={false}>
         <BulletList
           items={[
-            "Prospecting, Calls and Emails numbers are from the Salesforce reports All Calls, All Emails Sent (CONTACTS), plus CA Prospects (Manager Approval = True, Lead Source blank), as of 2 Dec 2026 14:49 JST. Emails count contacts only. Bookings count fresh bookings by Created Date (non-inbound first demos), matching the Salesforce CA Japan Activity dashboard, as of 2 Dec 2026 15:06 JST.",
-            "Weekly can exceed monthly because this week is Sun 29 Nov–Sat 5 Dec. Yuji's weekly 5 is the week count: it includes the 30 Nov booking, and that booking is in this week but not in December.",
+            "Prospecting, Calls and Emails numbers are from the Salesforce reports All Calls, All Emails Sent (CONTACTS), plus CA Prospects (Manager Approval = True, Lead Source blank), as of 2 Dec 2026 19:55 JST. Emails count contacts only. Bookings count fresh bookings by Created Date (non-inbound first demos), matching the Salesforce CA Japan Activity dashboard, as of 2 Dec 2026 19:55 JST.",
+            "Weekly can exceed monthly because this week is Sun 29 Nov–Sat 5 Dec. Yuji's week is 6 and December is 5: the 30 Nov Fujikyuko booking is in this week and not in December.",
             "Booking accounts, contacts, sources and stages were not read from the bookings reports, so the drill-down itemises dates only and has no SF record links.",
             "Email subjects were not read, so email types can't be set or matched to bookings yet.",
             "Gong dates are shown in JST (ISO 8601 timestamps, or converted from PT when needed). Gong rows link to the call. Jake's own call is left out.",
