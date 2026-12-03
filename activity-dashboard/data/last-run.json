@@ -1,10 +1,10 @@
 {
- "activity_as_of": "2026-12-03T11:31:00+09:00",
- "snapshot_pulled_at": "2026-12-03T11:31:00+09:00",
- "ran_at": "2026-12-03T11:31:00+09:00",
+ "activity_as_of": "2026-12-03T12:00:00+09:00",
+ "snapshot_pulled_at": "2026-12-03T12:00:00+09:00",
+ "ran_at": "2026-12-03T12:00:00+09:00",
  "app_changed": true,
  "meetings": 30,
- "source": "Salesforce dashboard refreshed in the signed-in browser, as of 3 Dec 2026 11:31 JST. Gong calls not re-read.",
+ "source": "Noon Salesforce dashboard refresh, as of 3 Dec 2026 12:00 JST. Ayumi prospects week and month are 5. Bookings, calls and emails unchanged since 11:31. Gong newest calls were not for the four reps.",
  "missing_snapshot_columns": [
   "sf_activity.csv",
   "sf_emails.csv subjects typed into buckets"
