@@ -2,7 +2,7 @@
 
 Source for the page at https://jakeburrows.github.io/ca-japan-activity-dashboard/.
 
-The page is one self-contained `index.html`: React bundled with esbuild, CSS inlined by `build.sh`. Figures for the current build are the data blocks inside `app.tsx` (activity as of 2 Dec 2026, 19:55 JST). Prospecting, calls, emails and bookings are that Salesforce dashboard read. Bookings are fresh bookings by Created Date. Gong calls are the same evening's read. `refresh.py` rewrites those blocks from a snapshot, then `build.sh` rebuilds the page. Layout and components stay as they are; a refresh does not redesign the page.
+The page is one self-contained `index.html`: React bundled with esbuild, CSS inlined by `build.sh`. Figures for the current build are the data blocks inside `app.tsx` (activity as of 3 Dec 2026, 11:31 JST). Prospecting, calls, emails and bookings are that Salesforce dashboard read. Bookings are fresh bookings by Created Date. Gong calls are the same evening's read. `refresh.py` rewrites those blocks from a snapshot, then `build.sh` rebuilds the page. Layout and components stay as they are; a refresh does not redesign the page.
 
 This folder is the same idea as `pipeline-dashboard/` in [jakeburrows/ca-japan](https://github.com/jakeburrows/ca-japan): source in a folder, GitHub Pages serves the built page. Publishing here is different, and is described below.
 
@@ -17,7 +17,7 @@ This folder is the same idea as `pipeline-dashboard/` in [jakeburrows/ca-japan](
 | `refresh.py` | Rewrites the generated data blocks in `app.tsx` from a snapshot, then runs `build.sh`. |
 | `refresh.sh` | Runs `refresh.py`, then pushes the built file to `main` as the repo-root `index.html`. |
 | `make-page.py` | Writes `page/app.page.tsx`, a staging copy with a STAGING title and banner. Not published. |
-| `data/baseline.json` | Fallback Salesforce figures (2 Dec 2026 19:55 JST; bookings are fresh bookings by Created Date, with account and source) used when the snapshot has no `sf_activity.csv`. |
+| `data/baseline.json` | Fallback Salesforce figures (3 Dec 2026 11:31 JST; bookings are fresh bookings by Created Date, with account and source) used when the snapshot has no `sf_activity.csv`. |
 | `data/last-run.json` | Written by the last refresh (activity-as-of, meeting count, warnings). |
 | `data/data.json` | Earlier export (1 Dec 2026). Not read by the build or by `refresh.py`. |
 

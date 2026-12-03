@@ -1,6 +1,6 @@
 {
- "_comment": "Prospecting, calls, emails and bookings from the Salesforce CA Japan Activity Dashboard (Real-Time), as of 2 Dec 2026 19:55 JST. Emails count contacts only. Bookings count fresh bookings by Created Date (non-inbound first demos). Calls are answered calls. Daily = SF TODAY, weekly = SF THIS WEEK (Sun 29 Nov–Sat 5 Dec), monthly = THIS MONTH, quarterly = THIS QUARTER. Yuji's week is 6 and December is 5: the 30 Nov Fujikyuko booking is in this week and not in December. refresh.py overlays snapshot data on top when sf_activity.csv is present.",
- "activity_as_of": "2026-12-02T19:55:00+09:00",
+ "_comment": "Salesforce CA Japan Activity Dashboard (Real-Time) as of 3 Dec 2026 11:31 JST. Emails count contacts only. Bookings count fresh bookings by Created Date. Calls are answered calls. Yuji's week is 7 and December is 6: the 30 Nov Fujikyuko booking is in this week and not in December. The 3 Dec booking is Taikisha. Gong calls were not re-read at 11:31. refresh.py overlays snapshot data when sf_activity.csv is present.",
+ "activity_as_of": "2026-12-03T11:31:00+09:00",
  "successful_goal_per_rep": {
   "daily": null,
   "weekly": null,
@@ -12,27 +12,27 @@
    "name": "Younkyung",
    "v": {
     "daily": {
-     "Prospecting": 2,
-     "Calls": 8,
-     "Emails": 7,
+     "Prospecting": 0,
+     "Calls": 0,
+     "Emails": 1,
      "Bookings": 0
     },
     "weekly": {
      "Prospecting": 10,
      "Calls": 8,
-     "Emails": 15,
+     "Emails": 16,
      "Bookings": 1
     },
     "monthly": {
      "Prospecting": 4,
      "Calls": 8,
-     "Emails": 10,
+     "Emails": 11,
      "Bookings": 1
     },
     "quarterly": {
      "Prospecting": 327,
      "Calls": 82,
-     "Emails": 518,
+     "Emails": 519,
      "Bookings": 18
     }
    },
@@ -49,26 +49,26 @@
     "daily": {
      "Prospecting": 0,
      "Calls": 0,
-     "Emails": 3,
-     "Bookings": 3
+     "Emails": 1,
+     "Bookings": 1
     },
     "weekly": {
      "Prospecting": 2,
      "Calls": 0,
-     "Emails": 13,
-     "Bookings": 6
+     "Emails": 15,
+     "Bookings": 7
     },
     "monthly": {
      "Prospecting": 2,
      "Calls": 0,
-     "Emails": 3,
-     "Bookings": 5
+     "Emails": 5,
+     "Bookings": 6
     },
     "quarterly": {
-     "Prospecting": 951,
+     "Prospecting": 952,
      "Calls": 15,
-     "Emails": 684,
-     "Bookings": 22
+     "Emails": 686,
+     "Bookings": 23
     }
    },
    "successful": {
@@ -84,25 +84,25 @@
     "daily": {
      "Prospecting": 0,
      "Calls": 0,
-     "Emails": 0,
+     "Emails": 1,
      "Bookings": 0
     },
     "weekly": {
      "Prospecting": 0,
      "Calls": 0,
-     "Emails": 4,
+     "Emails": 6,
      "Bookings": 1
     },
     "monthly": {
      "Prospecting": 0,
      "Calls": 0,
-     "Emails": 0,
+     "Emails": 1,
      "Bookings": 1
     },
     "quarterly": {
      "Prospecting": 418,
      "Calls": 11,
-     "Emails": 674,
+     "Emails": 676,
      "Bookings": 21
     }
    },
@@ -119,7 +119,7 @@
     "daily": {
      "Prospecting": 0,
      "Calls": 0,
-     "Emails": 2,
+     "Emails": 0,
      "Bookings": 0
     },
     "weekly": {
@@ -229,6 +229,16 @@
    "source": "Email",
    "fresh": true,
    "report": "00OPH00000BFcrR2AT"
+  },
+  {
+   "id": "yu-taikisha",
+   "rep": "Yuji",
+   "booked_date": "2026-12-03",
+   "when": "Thu 3 Dec",
+   "account": "Taikisha Ltd",
+   "source": "Email",
+   "fresh": true,
+   "report": "00OPH00000BEWMg2AP"
   }
  ],
  "monthly_targets_per_rep": {
