@@ -6,6 +6,12 @@ The page is one self-contained `index.html`: React bundled with esbuild, CSS inl
 
 This folder is the same idea as `pipeline-dashboard/` in [jakeburrows/ca-japan](https://github.com/jakeburrows/ca-japan): source in a folder, GitHub Pages serves the built page. Publishing here is different, and is described below.
 
+## Scheduled reads
+
+Weekdays only, Asia/Tokyo: **12:00** and **17:40**. No Saturday or Sunday run. Each run updates this source on the open pull request. It does not replace the root `index.html` and does not publish the live page.
+
+The signed-in desktop Chrome session is reused. A refresh does not log Salesforce out. A sign-in starts only when that session is actually signed out or expired: the dashboard URL lands on a Salesforce or Microsoft login page instead of the CA Japan Activity dashboard viewed as Jake Burrows. That path is Meltwater SSO, then the Microsoft Authenticator number-match. The number is written in the agent reply so it can be relayed. The read waits for approval. Passwords, tokens, and cookie values are not printed or stored.
+
 ## Layout
 
 | Path | Role |
