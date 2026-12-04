@@ -22,20 +22,20 @@ const v = (p: number, c: number, e: number, b: number): Vals => ({ Prospecting: 
 
 interface RangeInfo { label: string; window: string; frac: number; min: Vals; aim: Vals }
 const RANGES: Record<PaceRange, RangeInfo> = {
-  daily: { label: "daily", window: "Thu 3 Dec 2026 (read 17:46 JST)", frac: 1, min: v(4.35, 4.35, 8.7, 0.43), aim: v(4.35, 4.35, 8.7, 0.43) },
-  weekly: { label: "weekly", window: "Sun 29 Nov–Sat 5 Dec 2026, after 4 of 5 workdays", frac: 4 / 5, min: v(22.65, 22.65, 45.31, 2.27), aim: v(22.65, 22.65, 45.31, 2.27) },
-  monthly: { label: "monthly", window: "December 2026, after 3 of 23 workdays", frac: 3 / 23, min: v(100, 100, 200, 10), aim: v(100, 100, 200, 10) },
-  quarterly: { label: "quarterly", window: "Oct–Dec 2026, after 43 of 63 workdays", frac: 43 / 63, min: v(300, 300, 600, 30), aim: v(300, 300, 600, 30) },
+  daily: { label: "daily", window: "Fri 4 Dec 2026 (read 16:09 JST)", frac: 1, min: v(4.35, 4.35, 8.7, 0.43), aim: v(4.35, 4.35, 8.7, 0.43) },
+  weekly: { label: "weekly", window: "Sun 29 Nov–Sat 5 Dec 2026, after 5 of 5 workdays", frac: 5 / 5, min: v(22.65, 22.65, 45.31, 2.27), aim: v(22.65, 22.65, 45.31, 2.27) },
+  monthly: { label: "monthly", window: "December 2026, after 4 of 23 workdays", frac: 4 / 23, min: v(100, 100, 200, 10), aim: v(100, 100, 200, 10) },
+  quarterly: { label: "quarterly", window: "Oct–Dec 2026, after 44 of 63 workdays", frac: 44 / 63, min: v(300, 300, 600, 30), aim: v(300, 300, 600, 30) },
 };
 
 // Monthly targets per rep (Jake, 1 Dec 2026 20:58 JST). Day/week/quarter goals in RANGES are prorated from these by JP workdays.
 const MONTHLY_TARGETS: Vals = v(100, 100, 200, 10);
 
 const RANGE_NOTES: Record<PaceRange, string[]> = {
-  daily: ["Prospecting, Calls and Emails numbers are from the Salesforce reports All Calls, All Emails Sent (CONTACTS), plus CA Prospects (Manager Approval = True, Lead Source blank), as of 3 Dec 2026 17:46 JST. Emails count contacts only. Bookings count fresh bookings by Created Date (non-inbound first demos), matching the Salesforce CA Japan Activity dashboard, as of 3 Dec 2026 17:46 JST."],
-  weekly: ["Prospecting, Calls and Emails numbers are from the Salesforce reports All Calls, All Emails Sent (CONTACTS), plus CA Prospects (Manager Approval = True, Lead Source blank), as of 3 Dec 2026 17:46 JST. Emails count contacts only. Bookings count fresh bookings by Created Date (non-inbound first demos), matching the Salesforce CA Japan Activity dashboard, as of 3 Dec 2026 17:46 JST.", "Weekly can exceed monthly because this week is Sun 29 Nov–Sat 5 Dec. Yuji's week is 7 and December is 6: the 30 Nov Fujikyuko booking is in this week and not in December. Today Yuji booked Taikisha and Ayumi booked Kai Corporation."],
-  monthly: ["Prospecting, Calls and Emails numbers are from the Salesforce reports All Calls, All Emails Sent (CONTACTS), plus CA Prospects (Manager Approval = True, Lead Source blank), as of 3 Dec 2026 17:46 JST. Emails count contacts only. Bookings count fresh bookings by Created Date (non-inbound first demos), matching the Salesforce CA Japan Activity dashboard, as of 3 Dec 2026 17:46 JST.", "Weekly can exceed monthly because this week is Sun 29 Nov–Sat 5 Dec. Yuji's week is 7 and December is 6: the 30 Nov Fujikyuko booking is in this week and not in December. Today Yuji booked Taikisha and Ayumi booked Kai Corporation."],
-  quarterly: ["Prospecting, Calls and Emails numbers are from the Salesforce reports All Calls, All Emails Sent (CONTACTS), plus CA Prospects (Manager Approval = True, Lead Source blank), as of 3 Dec 2026 17:46 JST. Emails count contacts only. Bookings count fresh bookings by Created Date (non-inbound first demos), matching the Salesforce CA Japan Activity dashboard, as of 3 Dec 2026 17:46 JST. Assumes calendar Q4 (Oct–Dec); JP holidays deducted from the workdays.", "Quarter goal = monthly target per rep × 3."],
+  daily: ["Prospecting, Calls and Emails numbers are from the Salesforce reports All Calls, All Emails Sent (CONTACTS), plus CA Prospects (Manager Approval = True, Lead Source blank), as of 4 Dec 2026 16:09 JST. Emails count contacts only. Bookings count fresh bookings by Created Date (non-inbound first demos), matching the Salesforce CA Japan Activity dashboard, as of 4 Dec 2026 16:09 JST."],
+  weekly: ["Prospecting, Calls and Emails numbers are from the Salesforce reports All Calls, All Emails Sent (CONTACTS), plus CA Prospects (Manager Approval = True, Lead Source blank), as of 4 Dec 2026 16:09 JST. Emails count contacts only. Bookings count fresh bookings by Created Date (non-inbound first demos), matching the Salesforce CA Japan Activity dashboard, as of 4 Dec 2026 16:09 JST.", "Weekly can exceed monthly because this week is Sun 29 Nov–Sat 5 Dec. Yuji's week is 7 and December is 6: the 30 Nov Fujikyuko booking is in this week and not in December. Today Younkyung booked Saraya."],
+  monthly: ["Prospecting, Calls and Emails numbers are from the Salesforce reports All Calls, All Emails Sent (CONTACTS), plus CA Prospects (Manager Approval = True, Lead Source blank), as of 4 Dec 2026 16:09 JST. Emails count contacts only. Bookings count fresh bookings by Created Date (non-inbound first demos), matching the Salesforce CA Japan Activity dashboard, as of 4 Dec 2026 16:09 JST.", "Weekly can exceed monthly because this week is Sun 29 Nov–Sat 5 Dec. Yuji's week is 7 and December is 6: the 30 Nov Fujikyuko booking is in this week and not in December. Today Younkyung booked Saraya."],
+  quarterly: ["Prospecting, Calls and Emails numbers are from the Salesforce reports All Calls, All Emails Sent (CONTACTS), plus CA Prospects (Manager Approval = True, Lead Source blank), as of 4 Dec 2026 16:09 JST. Emails count contacts only. Bookings count fresh bookings by Created Date (non-inbound first demos), matching the Salesforce CA Japan Activity dashboard, as of 4 Dec 2026 16:09 JST. Assumes calendar Q4 (Oct–Dec); JP holidays deducted from the workdays.", "Quarter goal = monthly target per rep × 3."],
 };
 
 interface Rep { name: RepName; leave: boolean; v: Record<PaceRange, Vals>; nov: Vals; callsWeekly: (number | null)[] }
@@ -43,16 +43,16 @@ interface Rep { name: RepName; leave: boolean; v: Record<PaceRange, Vals>; nov: 
 const HIST_WEEKS = ["7/12", "7/19", "7/26", "8/2", "8/9", "8/16", "8/23", "8/30", "9/6", "9/13", "9/20", "9/27", "10/4"];
 
 const REPS: Rep[] = [
-  { name: "Younkyung", leave: false, v: { daily: v(4, 3, 1, 0), weekly: v(14, 11, 16, 1), monthly: v(8, 11, 11, 1), quarterly: v(334, 85, 519, 18) }, nov: v(98, 28, 122, 7), callsWeekly: [45, 18, 1, 60, null, 57, 67, 33, 32, 26, null, 0, 26] },
-  { name: "Yuji", leave: false, v: { daily: v(2, 0, 4, 1), weekly: v(4, 0, 18, 7), monthly: v(4, 0, 8, 6), quarterly: v(978, 15, 689, 23) }, nov: v(168, 15, 456, 10), callsWeekly: [1, 1, 0, 0, null, 0, 1, 0, 3, 0, null, 2, 0] },
-  { name: "Norihide", leave: false, v: { daily: v(0, 0, 1, 0), weekly: v(0, 0, 7, 1), monthly: v(0, 0, 1, 1), quarterly: v(418, 11, 675, 21) }, nov: v(120, 1, 292, 9), callsWeekly: [1, 1, 0, 3, null, 0, 0, 5, 0, 1, null, 2, 7] },
-  { name: "Ayumi", leave: false, v: { daily: v(8, 0, 5, 1), weekly: v(14, 0, 7, 1), monthly: v(14, 0, 7, 1), quarterly: v(47, 0, 7, 1) }, nov: v(0, 0, 0, 0), callsWeekly: [1, 0, 0, 0, null, 0, 0, 0, 2, 0, null, 0, 0] },
+  { name: "Younkyung", leave: false, v: { daily: v(0, 4, 0, 1), weekly: v(14, 14, 20, 2), monthly: v(8, 14, 15, 2), quarterly: v(334, 88, 523, 19) }, nov: v(98, 28, 122, 7), callsWeekly: [45, 18, 1, 60, null, 57, 67, 33, 32, 26, null, 0, 26] },
+  { name: "Yuji", leave: false, v: { daily: v(0, 0, 11, 0), weekly: v(4, 0, 29, 7), monthly: v(4, 0, 19, 6), quarterly: v(990, 15, 700, 23) }, nov: v(168, 15, 456, 10), callsWeekly: [1, 1, 0, 0, null, 0, 1, 0, 3, 0, null, 2, 0] },
+  { name: "Norihide", leave: false, v: { daily: v(0, 0, 0, 0), weekly: v(0, 0, 7, 1), monthly: v(0, 0, 1, 1), quarterly: v(418, 11, 675, 21) }, nov: v(120, 1, 292, 9), callsWeekly: [1, 1, 0, 3, null, 0, 0, 5, 0, 1, null, 2, 7] },
+  { name: "Ayumi", leave: false, v: { daily: v(0, 0, 0, 0), weekly: v(14, 0, 7, 1), monthly: v(14, 0, 7, 1), quarterly: v(85, 0, 7, 1) }, nov: v(0, 0, 0, 0), callsWeekly: [1, 0, 0, 0, null, 0, 0, 0, 2, 0, null, 0, 0] },
 ];
 
 // Daily reads from the activity routine's dashboard log (last read of each workday, about 17:00 JST; 19 Nov last read 14:07). 23 Nov holiday (勤労感謝の日): empty slot, not 0. 1 Dec uses tonight's 19:55 read.
 const DAYS = ["18 Nov", "19 Nov", "20 Nov", "23 Nov", "24 Nov", "25 Nov", "26 Nov", "27 Nov", "30 Nov", "1 Dec", "2 Dec"];
 const DAY_DATES: string[] = ["2026-11-18", "2026-11-19", "2026-11-20", "2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27", "2026-11-30", "2026-12-01", "2026-12-02"];
-const BUILD_INFO = { monthLabel: "December 2026", monthWorkdays: 23, today: "2026-12-03", weekStart: "2026-11-29", activityAsOf: "2026-12-03T17:46:00+09:00", activityLabel: "3 Dec 17:46", snapshotPulledAt: "2026-12-03T17:46:00+09:00", sfOk: true, gongOk: true };
+const BUILD_INFO = { monthLabel: "December 2026", monthWorkdays: 23, today: "2026-12-04", weekStart: "2026-11-29", activityAsOf: "2026-12-04T16:09:00+09:00", activityLabel: "4 Dec 16:09", snapshotPulledAt: "2026-12-04T16:09:00+09:00", sfOk: true, gongOk: false };
 type DailyMetric = "Calls" | "Emails" | "Bookings";
 const N = null;
 const DAILY: Record<RepName, Record<DailyMetric, (number | null)[]>> = {
@@ -71,8 +71,9 @@ const BOOKINGS: Booking[] = [
   { id: "yu-yonex", rep: "Yuji", when: "Wed 2 Dec", ranges: ["weekly", "monthly", "quarterly"], report: "00OPH00000BFcrR2AT", account: "YONEX", source: "Email" },
   { id: "yu-gapo", rep: "Yuji", when: "Wed 2 Dec", ranges: ["weekly", "monthly", "quarterly"], report: "00OPH00000BFcrR2AT", account: "GAPO | DJI Japan", source: "Email" },
   { id: "yu-shibuya", rep: "Yuji", when: "Wed 2 Dec", ranges: ["weekly", "monthly", "quarterly"], report: "00OPH00000BFcrR2AT", account: "SHIBUYA109 ENTERTAINMENT", source: "Email" },
-  { id: "yu-taikisha", rep: "Yuji", when: "Thu 3 Dec", ranges: ["daily", "weekly", "monthly", "quarterly"], report: "00OPH00000BEWMg2AP", account: "Taikisha Ltd", source: "Email" },
-  { id: "ay-kai", rep: "Ayumi", when: "Thu 3 Dec", ranges: ["daily", "weekly", "monthly", "quarterly"], report: "00OPH00000BEWMg2AP", account: "Kai Corporation", source: "Email" },
+  { id: "yu-taikisha", rep: "Yuji", when: "Thu 3 Dec", ranges: ["weekly", "monthly", "quarterly"], report: "00OPH00000BEWMg2AP", account: "Taikisha Ltd", source: "Email" },
+  { id: "ay-kai", rep: "Ayumi", when: "Thu 3 Dec", ranges: ["weekly", "monthly", "quarterly"], report: "00OPH00000BEWMg2AP", account: "Kai Corporation", source: "Email" },
+  { id: "yk-saraya", rep: "Younkyung", when: "Fri 4 Dec", ranges: ["daily", "weekly", "monthly", "quarterly"], report: "00OPH00000BEWMg2AP", account: "Saraya Co, Ltd.", source: "Email" },
   { id: "yk-kitamura", rep: "Younkyung", when: "Tue 1 Dec", ranges: ["weekly", "monthly", "quarterly"], report: "00OPH00000BFcrR2AT", account: "Kitamura Co. ltd", source: "Email" },
   { id: "no-tkp", rep: "Norihide", when: "Tue 1 Dec", ranges: ["weekly", "monthly", "quarterly"], report: "00OPH00000BFcrR2AT", account: "TKP Corporation", source: "Email" },
 ];
@@ -118,7 +119,7 @@ const MEETINGS: Meeting[] = [
   { id: "g30", rep: "Norihide", date: "2026-11-18", time: "18 Nov 11:00", account: "Nissan Chemical Industries, Ltd", title: "日産化学株式会社 様 × Meltwater Japan", stage: "Intro / meeting", others: "+1", callId: "3378982288323373864" },
 ];
 function meetingInRange(m: Meeting, r: Range): boolean {
-  if (r === "daily") return m.date >= "2026-12-03";
+  if (r === "daily") return m.date >= "2026-12-04";
   if (r === "monthly") return m.date >= "2026-12-01";
   if (r === "weekly") return m.date >= "2026-11-29";
   return true;
@@ -582,7 +583,7 @@ export default function App() {
       width="wide"
       palette={[NAVY, "#B91C1C"]}
     >
-      <Callout lead="Numbers from Salesforce and Gong · refreshed manually 3 Dec 2026 ~17:46 JST" tone="info">Salesforce tiles and this week's bookings were read at 17:46 JST. Gong calls for these four reps now run through 3 Dec 16:00 JST.</Callout>
+      <Callout lead="Numbers from Salesforce and Gong · refreshed manually 4 Dec 2026 ~16:09 JST" tone="info">Salesforce tiles and this week's bookings were read at 16:09 JST. Gong was signed out, so the meeting list is still through 3 Dec 16:00 JST.</Callout>
       <Text>{`Monthly targets per rep: ${MONTHLY_TARGETS.Calls} calls · ${MONTHLY_TARGETS.Prospecting} prospects · ${MONTHLY_TARGETS.Emails} emails · ${MONTHLY_TARGETS.Bookings} outbound bookings. Day and week goals are prorated by JP workdays (${BUILD_INFO.monthLabel}: ${BUILD_INFO.monthWorkdays} workdays, so ${fmt(RANGES.daily.min.Calls)} calls, ${fmt(RANGES.daily.min.Prospecting)} prospects, ${fmt(RANGES.daily.min.Emails)} emails and ${fmt(RANGES.daily.min.Bookings)} bookings a day). Team goal = 4 reps × per-rep goal.`}</Text>
       <Section heading="Insights" id="insights" caption="Computed from the figures on this page; they follow the filters. Click one to jump to its section.">
         <div style={{ width: "100%" }}>
@@ -762,7 +763,7 @@ export default function App() {
                   );
                 })}
                 {pr === "quarterly" ? (
-                  <div style={{ ...muted, paddingTop: 8 }}>{`Quarter ${meetView === "fresh" ? "fresh bookings" : "counts"}: ${activeReps.map((r: Rep) => `${r.name} ${r.v.quarterly.Bookings}`).join(", ")}. Tile counts are fresh bookings by Created Date as of 17:46 JST. The list itemises this week's rows (30 Nov–3 Dec). Earlier quarter bookings are counts only, so the list is short of the quarter count.`}</div>
+                  <div style={{ ...muted, paddingTop: 8 }}>{`Quarter ${meetView === "fresh" ? "fresh bookings" : "counts"}: ${activeReps.map((r: Rep) => `${r.name} ${r.v.quarterly.Bookings}`).join(", ")}. Tile counts are fresh bookings by Created Date as of 16:09 JST. The list itemises this week's rows (30 Nov–4 Dec). Earlier quarter bookings are counts only, so the list is short of the quarter count.`}</div>
                 ) : null}
               </div>
             ) : bookingTable}
@@ -863,7 +864,7 @@ export default function App() {
             <Grid columns={2}>
               <Section heading={`${trendMetric} per workday, ${SPAN}`}>
                 <GroupedBars groups={dailyGroups} height={180} labelEvery={2} />
-                <Text>{`Last read of each workday (about 17:00 JST; 19 Nov 14:07; 1 Dec 19:55).${GAP_TEXT ? ` ${GAP_TEXT}.` : ""} Calls in this chart come from those earlier daily reads, not the 17:46 JST tile refresh.`}</Text>
+                <Text>{`Last read of each workday (about 17:00 JST; 19 Nov 14:07; 1 Dec 19:55).${GAP_TEXT ? ` ${GAP_TEXT}.` : ""} Calls in this chart come from those earlier daily reads, not the 16:09 JST tile refresh.`}</Text>
               </Section>
               {type === "All" || type === "Calls" ? (
                 <Section heading="Calls per week, Jul–Oct 2026">
@@ -894,18 +895,18 @@ export default function App() {
               ] }))} />
             </div>
           </Grid>
-          <Text>November from the 30 Nov 17:06 read (month-to-date columns). December prospecting, calls, emails and bookings are the Salesforce dashboard as of 3 Dec 2026 17:46 JST. Bookings are fresh bookings by Created Date.</Text>
+          <Text>November from the 30 Nov 17:06 read (month-to-date columns). December prospecting, calls, emails and bookings are the Salesforce dashboard as of 4 Dec 2026 16:09 JST. Bookings are fresh bookings by Created Date.</Text>
         </Section>
       </Section>
 
       <Section heading="Data notes" id="notes" collapsible defaultOpen={false}>
         <BulletList
           items={[
-            "Prospecting, Calls and Emails numbers are from the Salesforce reports All Calls, All Emails Sent (CONTACTS), plus CA Prospects (Manager Approval = True, Lead Source blank), as of 3 Dec 2026 17:46 JST. Emails count contacts only. Bookings count fresh bookings by Created Date (non-inbound first demos), matching the Salesforce CA Japan Activity dashboard, as of 3 Dec 2026 17:46 JST.",
-            "Weekly can exceed monthly because this week is Sun 29 Nov–Sat 5 Dec. Yuji's week is 7 and December is 6: the 30 Nov Fujikyuko booking is in this week and not in December. Today Yuji booked Taikisha and Ayumi booked Kai Corporation.",
+            "Prospecting, Calls and Emails numbers are from the Salesforce reports All Calls, All Emails Sent (CONTACTS), plus CA Prospects (Manager Approval = True, Lead Source blank), as of 4 Dec 2026 16:09 JST. Emails count contacts only. Bookings count fresh bookings by Created Date (non-inbound first demos), matching the Salesforce CA Japan Activity dashboard, as of 4 Dec 2026 16:09 JST.",
+            "Weekly can exceed monthly because this week is Sun 29 Nov–Sat 5 Dec. Yuji's week is 7 and December is 6: the 30 Nov Fujikyuko booking is in this week and not in December. Today Younkyung booked Saraya.",
             "This week's booking rows include the account and the demo source. Contact title and opportunity stage are not on that report.",
             "This week's contact-email subjects were read and are not typed into buckets yet.",
-            "Gong was signed in at 17:46. Six calls owned by these reps after 2 Dec 16:30 JST were added. Ayumi's newest call is still 4 Nov.",
+            "Gong was signed out at 16:09, so no calls were added. The meeting list is still through 3 Dec 16:00 JST.",
             "Gong dates are shown in JST (ISO 8601 timestamps, or converted from PT when needed). Gong rows link to the call. Jake's own call is left out.",
             "Calls weekly history ends 10/4/2026 because the report truncates at 2,000 rows.",
             `Daily trend values come from the activity routine's earlier dashboard reads; the daily prospecting column was empty before 1 Dec.${GAP_TEXT ? ` ${GAP_TEXT}: empty slot, not 0.` : ""}`,

@@ -1,6 +1,6 @@
 {
- "_comment": "Salesforce CA Japan Activity Dashboard (Real-Time) as of 3 Dec 2026 17:46 JST. Emails count contacts only. Bookings count fresh bookings by Created Date. Calls are answered calls. Yuji's week is 7 and December is 6: the 30 Nov Fujikyuko booking is in this week and not in December. Today Yuji booked Taikisha and Ayumi booked Kai Corporation. Gong calls for the four reps run through 3 Dec 16:00 JST. refresh.py overlays snapshot data when sf_activity.csv is present.",
- "activity_as_of": "2026-12-03T17:46:00+09:00",
+ "_comment": "Salesforce CA Japan Activity Dashboard (Real-Time) as of 4 Dec 2026 16:09 JST. Emails count contacts only. Bookings count fresh bookings by Created Date. Calls are answered calls. Yuji's week is 7 and December is 6 because the 30 Nov Fujikyuko booking is in this week and not in December. Today Younkyung booked Saraya. Gong was signed out, so meetings stay through 3 Dec 16:00 JST. refresh.py overlays snapshot data when sf_activity.csv is present.",
+ "activity_as_of": "2026-12-04T16:09:00+09:00",
  "successful_goal_per_rep": {
   "daily": null,
   "weekly": null,
@@ -12,28 +12,28 @@
    "name": "Younkyung",
    "v": {
     "daily": {
-     "Prospecting": 4,
-     "Calls": 3,
-     "Emails": 1,
-     "Bookings": 0
+     "Prospecting": 0,
+     "Calls": 4,
+     "Emails": 0,
+     "Bookings": 1
     },
     "weekly": {
      "Prospecting": 14,
-     "Calls": 11,
-     "Emails": 16,
-     "Bookings": 1
+     "Calls": 14,
+     "Emails": 20,
+     "Bookings": 2
     },
     "monthly": {
      "Prospecting": 8,
-     "Calls": 11,
-     "Emails": 11,
-     "Bookings": 1
+     "Calls": 14,
+     "Emails": 15,
+     "Bookings": 2
     },
     "quarterly": {
      "Prospecting": 334,
-     "Calls": 85,
-     "Emails": 519,
-     "Bookings": 18
+     "Calls": 88,
+     "Emails": 523,
+     "Bookings": 19
     }
    },
    "successful": {
@@ -47,27 +47,27 @@
    "name": "Yuji",
    "v": {
     "daily": {
-     "Prospecting": 2,
+     "Prospecting": 0,
      "Calls": 0,
-     "Emails": 4,
-     "Bookings": 1
+     "Emails": 11,
+     "Bookings": 0
     },
     "weekly": {
      "Prospecting": 4,
      "Calls": 0,
-     "Emails": 18,
+     "Emails": 29,
      "Bookings": 7
     },
     "monthly": {
      "Prospecting": 4,
      "Calls": 0,
-     "Emails": 8,
+     "Emails": 19,
      "Bookings": 6
     },
     "quarterly": {
-     "Prospecting": 978,
+     "Prospecting": 990,
      "Calls": 15,
-     "Emails": 689,
+     "Emails": 700,
      "Bookings": 23
     }
    },
@@ -84,7 +84,7 @@
     "daily": {
      "Prospecting": 0,
      "Calls": 0,
-     "Emails": 1,
+     "Emails": 0,
      "Bookings": 0
     },
     "weekly": {
@@ -117,10 +117,10 @@
    "name": "Ayumi",
    "v": {
     "daily": {
-     "Prospecting": 8,
+     "Prospecting": 0,
      "Calls": 0,
-     "Emails": 5,
-     "Bookings": 1
+     "Emails": 0,
+     "Bookings": 0
     },
     "weekly": {
      "Prospecting": 14,
@@ -135,7 +135,7 @@
      "Bookings": 1
     },
     "quarterly": {
-     "Prospecting": 47,
+     "Prospecting": 85,
      "Calls": 0,
      "Emails": 7,
      "Bookings": 1
@@ -246,6 +246,16 @@
    "booked_date": "2026-12-03",
    "when": "Thu 3 Dec",
    "account": "Kai Corporation",
+   "source": "Email",
+   "fresh": true,
+   "report": "00OPH00000BEWMg2AP"
+  },
+  {
+   "id": "yk-saraya",
+   "rep": "Younkyung",
+   "booked_date": "2026-12-04",
+   "when": "Fri 4 Dec",
+   "account": "Saraya Co, Ltd.",
    "source": "Email",
    "fresh": true,
    "report": "00OPH00000BEWMg2AP"

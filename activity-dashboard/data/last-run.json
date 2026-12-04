@@ -1,13 +1,15 @@
 {
- "activity_as_of": "2026-12-03T17:46:00+09:00",
- "snapshot_pulled_at": "2026-12-03T17:46:00+09:00",
- "ran_at": "2026-12-03T17:46:00+09:00",
+ "activity_as_of": "2026-12-04T16:09:00+09:00",
+ "snapshot_pulled_at": "2026-12-04T16:09:00+09:00",
+ "ran_at": "2026-12-04T16:09:00+09:00",
  "app_changed": true,
  "meetings": 36,
- "source": "Salesforce dashboard refreshed in the signed-in browser, as of 3 Dec 2026 17:46 JST. Ayumi booked Kai Corporation today. Gong added six team calls through 3 Dec 16:00 JST.",
+ "source": "Salesforce dashboard refreshed in the signed-in browser, as of 4 Dec 2026 16:09 JST. Younkyung booked Saraya today. Gong was signed out.",
  "missing_snapshot_columns": [
   "sf_activity.csv",
   "sf_emails.csv subjects typed into buckets"
  ],
- "warnings": []
+ "warnings": [
+  "Gong meeting list is still the 3 Dec 16:00 JST read."
+ ]
 }
