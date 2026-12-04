@@ -1,0 +1,721 @@
+{
+ "activityAsOf": "1 Dec 2026, 19:55 JST",
+ "meetingsAsOf": "1 Dec 2026, 19:39 JST",
+ "builtAt": "1 Dec 2026, 20:32 JST",
+ "today": "2026-12-01",
+ "weekStart": "2026-11-29",
+ "monthStart": "2026-12-01",
+ "ranges": {
+  "daily": {
+   "label": "daily",
+   "window": "Tue 1 Dec",
+   "frac": 1,
+   "min": {
+    "Prospecting": 7,
+    "Calls": 10,
+    "Emails": 20,
+    "Bookings": 1
+   }
+  },
+  "weekly": {
+   "label": "weekly",
+   "window": "Sun 29 Nov–Sat 5 Dec, 2 of 5 workdays",
+   "frac": 0.4,
+   "min": {
+    "Prospecting": 35,
+    "Calls": 50,
+    "Emails": 50,
+    "Bookings": 5
+   }
+  },
+  "monthly": {
+   "label": "monthly",
+   "window": "Dec 2026, 1 of 23 workdays",
+   "frac": 0.043478260869565216,
+   "min": {
+    "Prospecting": 100,
+    "Calls": 200,
+    "Emails": 200,
+    "Bookings": 10
+   }
+  },
+  "quarterly": {
+   "label": "quarterly",
+   "window": "Oct–Dec 2026, 44 of 66 workdays",
+   "frac": 0.6666666666666666,
+   "min": {
+    "Prospecting": 420,
+    "Calls": 600,
+    "Emails": 1200,
+    "Bookings": 30
+   }
+  }
+ },
+ "successfulGoal": {
+  "daily": null,
+  "weekly": null,
+  "monthly": null,
+  "quarterly": null
+ },
+ "reps": [
+  {
+   "name": "Younkyung",
+   "v": {
+    "daily": {
+     "Prospecting": 0,
+     "Calls": 0,
+     "Emails": 3,
+     "Bookings": 1
+    },
+    "weekly": {
+     "Prospecting": 6,
+     "Calls": 0,
+     "Emails": 8,
+     "Bookings": 1
+    },
+    "monthly": {
+     "Prospecting": 0,
+     "Calls": 0,
+     "Emails": 3,
+     "Bookings": 1
+    },
+    "quarterly": {
+     "Prospecting": 323,
+     "Calls": 74,
+     "Emails": 568,
+     "Bookings": 18
+    }
+   },
+   "successful": {
+    "daily": null,
+    "weekly": null,
+    "monthly": null,
+    "quarterly": null
+   }
+  },
+  {
+   "name": "Yuji",
+   "v": {
+    "daily": {
+     "Prospecting": 2,
+     "Calls": 0,
+     "Emails": 10,
+     "Bookings": 2
+    },
+    "weekly": {
+     "Prospecting": 2,
+     "Calls": 0,
+     "Emails": 10,
+     "Bookings": 3
+    },
+    "monthly": {
+     "Prospecting": 2,
+     "Calls": 0,
+     "Emails": 0,
+     "Bookings": 2
+    },
+    "quarterly": {
+     "Prospecting": 943,
+     "Calls": 15,
+     "Emails": 681,
+     "Bookings": 19
+    }
+   },
+   "successful": {
+    "daily": null,
+    "weekly": null,
+    "monthly": null,
+    "quarterly": null
+   }
+  },
+  {
+   "name": "Norihide",
+   "v": {
+    "daily": {
+     "Prospecting": 0,
+     "Calls": 0,
+     "Emails": 0,
+     "Bookings": 1
+    },
+    "weekly": {
+     "Prospecting": 0,
+     "Calls": 0,
+     "Emails": 4,
+     "Bookings": 1
+    },
+    "monthly": {
+     "Prospecting": 0,
+     "Calls": 0,
+     "Emails": 0,
+     "Bookings": 1
+    },
+    "quarterly": {
+     "Prospecting": 418,
+     "Calls": 11,
+     "Emails": 674,
+     "Bookings": 21
+    }
+   },
+   "successful": {
+    "daily": null,
+    "weekly": null,
+    "monthly": null,
+    "quarterly": null
+   }
+  },
+  {
+   "name": "Ayumi",
+   "v": {
+    "daily": {
+     "Prospecting": 0,
+     "Calls": 0,
+     "Emails": 0,
+     "Bookings": 0
+    },
+    "weekly": {
+     "Prospecting": 0,
+     "Calls": 0,
+     "Emails": 0,
+     "Bookings": 0
+    },
+    "monthly": {
+     "Prospecting": 0,
+     "Calls": 0,
+     "Emails": 0,
+     "Bookings": 0
+    },
+    "quarterly": {
+     "Prospecting": 0,
+     "Calls": 0,
+     "Emails": 0,
+     "Bookings": 0
+    }
+   },
+   "successful": {
+    "daily": null,
+    "weekly": null,
+    "monthly": null,
+    "quarterly": null
+   }
+  }
+ ],
+ "bookings": [
+  {
+   "id": "yk1",
+   "rep": "Younkyung",
+   "when": "Tue 1 Dec",
+   "account": null,
+   "source": null,
+   "fresh": true,
+   "ranges": [
+    "daily",
+    "weekly",
+    "monthly",
+    "quarterly"
+   ]
+  },
+  {
+   "id": "yu1",
+   "rep": "Yuji",
+   "when": "Tue 1 Dec",
+   "account": null,
+   "source": null,
+   "fresh": true,
+   "ranges": [
+    "daily",
+    "weekly",
+    "monthly",
+    "quarterly"
+   ]
+  },
+  {
+   "id": "yu2",
+   "rep": "Yuji",
+   "when": "Tue 1 Dec",
+   "account": null,
+   "source": null,
+   "fresh": true,
+   "ranges": [
+    "daily",
+    "weekly",
+    "monthly",
+    "quarterly"
+   ]
+  },
+  {
+   "id": "yu3",
+   "rep": "Yuji",
+   "when": "29–30 Nov",
+   "account": null,
+   "source": null,
+   "fresh": true,
+   "ranges": [
+    "weekly",
+    "quarterly"
+   ]
+  },
+  {
+   "id": "no1",
+   "rep": "Norihide",
+   "when": "Tue 1 Dec",
+   "account": null,
+   "source": null,
+   "fresh": true,
+   "ranges": [
+    "daily",
+    "weekly",
+    "monthly",
+    "quarterly"
+   ]
+  }
+ ],
+ "meetings": [
+  {
+   "id": "g1",
+   "rep": "Yuji",
+   "date": "2026-12-01",
+   "time": "1 Dec 16:00",
+   "account": "YONEX (Tier 1 - Sports)",
+   "title": "<Demo>YONEX",
+   "stage": "Demo"
+  },
+  {
+   "id": "g2",
+   "rep": "Yuji",
+   "date": "2026-12-01",
+   "time": "1 Dec 14:00",
+   "account": "Muninova Corporation (Aiful) (Tier 1 - BFSI)",
+   "title": "<Demo>AIFUL CORPORATION",
+   "stage": "Demo"
+  },
+  {
+   "id": "g3",
+   "rep": "Younkyung",
+   "date": "2026-12-01",
+   "time": "1 Dec 14:00",
+   "account": "Pia Corporation",
+   "title": "【Meltwater】 ぴあ様 打ち合わせのご案内",
+   "stage": "Intro / meeting"
+  },
+  {
+   "id": "g4",
+   "rep": "Younkyung",
+   "date": "2026-12-01",
+   "time": "1 Dec 11:00",
+   "account": "Everidge Co., Ltd.",
+   "title": "【Meltwater】 エバーリッジ様 打ち合わせのご案内",
+   "stage": "Intro / meeting"
+  },
+  {
+   "id": "g5",
+   "rep": "Norihide",
+   "date": "2026-12-01",
+   "time": "1 Dec 09:00",
+   "account": "FM Nack5",
+   "title": "<trial-中間> 株式会社 FM NACK5 様",
+   "stage": "Trial"
+  },
+  {
+   "id": "g6",
+   "rep": "Younkyung",
+   "date": "2026-11-30",
+   "time": "30 Nov 11:00",
+   "account": "Central Japan International Airport (Centrair)",
+   "title": "【Meltwater】 中部国際空港 様｜広報・CS部門横断での活用方法に関するご相談について",
+   "stage": "Intro / meeting"
+  },
+  {
+   "id": "g7",
+   "rep": "Yuji",
+   "date": "2026-11-30",
+   "time": "30 Nov 11:00",
+   "account": "Niwaka",
+   "title": "<Trial 総評 MTG>株式会社 俄",
+   "stage": "Trial"
+  },
+  {
+   "id": "g8",
+   "rep": "Norihide",
+   "date": "2026-11-27",
+   "time": "27 Nov 15:00",
+   "account": "株式会社ジャパン・プロゴルフツアー",
+   "title": "株式会社ジャパン・プロゴルフツアー 様 × Meltwater Japan",
+   "stage": "Intro / meeting"
+  },
+  {
+   "id": "g9",
+   "rep": "Younkyung",
+   "date": "2026-11-27",
+   "time": "27 Nov 12:00",
+   "account": "Shiba Park Hotel",
+   "title": "【Meltwater】 芝パークホテル 様 トライアル中間評価について",
+   "stage": "Trial"
+  },
+  {
+   "id": "g10",
+   "rep": "Norihide",
+   "date": "2026-11-26",
+   "time": "26 Nov 15:00",
+   "account": "FM Nack5",
+   "title": "<trial-kickoff> 株式会社 FM NACK5 様",
+   "stage": "Trial"
+  },
+  {
+   "id": "g11",
+   "rep": "Yuji",
+   "date": "2026-11-26",
+   "time": "26 Nov 14:00",
+   "account": "株式会社ストームレーベルズ",
+   "title": "<Q&Aセッション>株式会社ストームレーベルズ",
+   "stage": "Q&A"
+  },
+  {
+   "id": "g12",
+   "rep": "Younkyung",
+   "date": "2026-11-26",
+   "time": "26 Nov 14:00",
+   "account": "inglewood Co., Ltd.",
+   "title": "【Meltwater】 イングリウッド様 プランのご案内・今後の流れについて",
+   "stage": "Proposal"
+  },
+  {
+   "id": "g13",
+   "rep": "Younkyung",
+   "date": "2026-11-26",
+   "time": "26 Nov 11:00",
+   "account": "JASRAC",
+   "title": "【Meltwater】 日本音楽著作権協会様 打ち合わせのご案内",
+   "stage": "Intro / meeting"
+  },
+  {
+   "id": "g15",
+   "rep": "Yuji",
+   "date": "2026-11-25",
+   "time": "25 Nov 16:00",
+   "account": "Wacoal Corporation",
+   "title": "<Demo>Wacoal",
+   "stage": "Demo"
+  },
+  {
+   "id": "g16",
+   "rep": "Norihide",
+   "date": "2026-11-25",
+   "time": "25 Nov 15:00",
+   "account": "SEED Co.,Ltd.",
+   "title": "株式会社シード 様 × Meltwter Japan",
+   "stage": "Intro / meeting"
+  },
+  {
+   "id": "g17",
+   "rep": "Younkyung",
+   "date": "2026-11-25",
+   "time": "25 Nov 11:00",
+   "account": "Moomoo Securities Japan",
+   "title": "【Meltwater】 moomoo証券様 打ち合わせのご案内",
+   "stage": "Intro / meeting"
+  },
+  {
+   "id": "g18",
+   "rep": "Norihide",
+   "date": "2026-11-20",
+   "time": "20 Nov 15:00",
+   "account": "JAC Recruitment",
+   "title": "株式会社JACリクルートメント 様 × Meltwater Japan",
+   "stage": "Intro / meeting"
+  },
+  {
+   "id": "g19",
+   "rep": "Younkyung",
+   "date": "2026-11-20",
+   "time": "20 Nov 11:00",
+   "account": "Kakaku.com, Inc.",
+   "title": "【Meltwater】 カカクコム様 オンボーディングのご案内",
+   "stage": "Onboarding"
+  },
+  {
+   "id": "g20",
+   "rep": "Norihide",
+   "date": "2026-11-19",
+   "time": "19 Nov 15:00",
+   "account": "Hokuto Corporation",
+   "title": "ホクト株式会社 様 × Meltwater Japan",
+   "stage": "Intro / meeting"
+  },
+  {
+   "id": "g21",
+   "rep": "Norihide",
+   "date": "2026-11-19",
+   "time": "19 Nov 14:00",
+   "account": "FM Nack5",
+   "title": "株式会社 FM NACK5 様 × Meltwater Japan",
+   "stage": "Intro / meeting"
+  },
+  {
+   "id": "g22",
+   "rep": "Yuji",
+   "date": "2026-11-19",
+   "time": "19 Nov 14:00",
+   "account": "HARIBO Japan",
+   "title": "<Onboarding MTG>Haribo Japan",
+   "stage": "Onboarding"
+  },
+  {
+   "id": "g23",
+   "rep": "Younkyung",
+   "date": "2026-11-19",
+   "time": "19 Nov 14:00",
+   "account": "Shiba Park Hotel",
+   "title": "【Meltwater】 芝パークホテル様 トライアルご利用に向けて",
+   "stage": "Trial"
+  },
+  {
+   "id": "g24",
+   "rep": "Norihide",
+   "date": "2026-11-19",
+   "time": "19 Nov 11:15",
+   "account": "JGC Holdings",
+   "title": "JGC 日揮ホールディングス株式会社 様 - trial set up [3rd]",
+   "stage": "Trial"
+  },
+  {
+   "id": "g25",
+   "rep": "Yuji",
+   "date": "2026-11-19",
+   "time": "19 Nov 11:00",
+   "account": "Animate Ltd.",
+   "title": "<Trial Q&Aセッション>Animate Ltd.",
+   "stage": "Trial"
+  },
+  {
+   "id": "g26",
+   "rep": "Norihide",
+   "date": "2026-11-18",
+   "time": "18 Nov 11:00",
+   "account": "Nissan Chemical Industries, Ltd",
+   "title": "日産化学株式会社 様 × Meltwater Japan",
+   "stage": "Intro / meeting"
+  },
+  {
+   "id": "g27",
+   "rep": "Yuji",
+   "date": "2026-11-17",
+   "time": "17 Nov 17:00",
+   "account": "クオバディス・ジャパン株式会社",
+   "title": "Meltwater |",
+   "stage": "Other"
+  }
+ ],
+ "trendDays": [
+  "2026-11-18",
+  "2026-11-19",
+  "2026-11-20",
+  "2026-11-24",
+  "2026-11-25",
+  "2026-11-26",
+  "2026-11-27",
+  "2026-11-30",
+  "2026-12-01"
+ ],
+ "trend": {
+  "Younkyung": {
+   "Calls": [
+    2,
+    10,
+    0,
+    8,
+    0,
+    1,
+    6,
+    0,
+    0
+   ],
+   "Emails": [
+    0,
+    0,
+    1,
+    2,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "Bookings": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "Prospects": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "Yuji": {
+   "Calls": [
+    2,
+    6,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "Emails": [
+    2,
+    16,
+    8,
+    48,
+    71,
+    1,
+    43,
+    0,
+    10
+   ],
+   "Bookings": [
+    0,
+    0,
+    1,
+    0,
+    1,
+    2,
+    1,
+    0,
+    2
+   ],
+   "Prospects": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2
+   ]
+  },
+  "Norihide": {
+   "Calls": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "Emails": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "Bookings": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1
+   ],
+   "Prospects": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "Ayumi": {
+   "Calls": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "Emails": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "Bookings": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "Prospects": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "notes": [
+  "Pace = actual ÷ (goal × share of period elapsed). Green 100%+, amber 70–99%, red under 70%. Team goal = 4 reps × per-rep goal.",
+  "Fresh bookings = Salesforce booking counts (no meeting-type field yet) plus Gong calls titled as first meetings.",
+  "Calls read 0 for day, week and month (likely an SF report filter); the quarter figure is real.",
+  "Successful calls, booking accounts and email subjects: not captured yet.",
+  "Activity as of 1 Dec 2026, 19:55 JST; Gong meetings as of 1 Dec 2026, 19:39 JST. Times in JST. Tomoya excluded."
+ ],
+ "_missing_snapshot_columns": [
+  "per-rep activity counts (sf_activity.csv: read_at, rep, range, prospects, calls, emails, successful_calls, bookings)",
+  "booking account and type (sf_bookings.csv: booking_id, rep, booked_date, account, contact_title, source, meeting_type)",
+  "email subjects (sf_emails.csv: date, rep, account, subject)"
+ ],
+ "_warnings": [
+  "manifest gong_ok=false; using gong_calls.json as pulled (27 rows)",
+  "manifest sf_ok=false; SF figures fall back to baseline"
+ ]
+}
