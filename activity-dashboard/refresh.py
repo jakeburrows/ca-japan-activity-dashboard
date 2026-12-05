@@ -19,9 +19,9 @@ APP = os.path.join(HERE, "app.tsx")
 JST = dt.timezone(dt.timedelta(hours=9))
 NOW = dt.datetime.now(JST)
 
-TEAM = ["Younkyung", "Yuji", "Norihide", "Ayumi"]          # Gabriel left; Tomoya excluded
-FULL = {"Younkyung Jeon": "Younkyung", "Yuji Sasaki": "Yuji", "Norihide Kaseda": "Norihide", "Ayumi Mantoku": "Ayumi"}
-LOG_CODE = {"Younkyung": "YK", "Yuji": "Yuji", "Norihide": "Nori", "Ayumi": "Ayumi"}
+TEAM = ["Younkyung", "Yuji", "Norihide", "Ayumi", "Reiha"]          # Gabriel left; Tomoya excluded
+FULL = {"Younkyung Jeon": "Younkyung", "Yuji Sasaki": "Yuji", "Norihide Kaseda": "Norihide", "Ayumi Mantoku": "Ayumi", "Reiha Ishijima": "Reiha"}
+LOG_CODE = {"Younkyung": "YK", "Yuji": "Yuji", "Norihide": "Nori", "Ayumi": "Ayumi", "Reiha": "Reiha"}
 CODE_REP = {v: k for k, v in LOG_CODE.items()}
 RANGES = ["daily", "weekly", "monthly", "quarterly"]
 MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]

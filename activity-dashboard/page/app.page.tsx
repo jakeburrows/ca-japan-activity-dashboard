@@ -8,7 +8,7 @@ const METRICS: Metric[] = ["Prospecting", "Calls", "Emails", "Bookings"];
 type PaceRange = "daily" | "weekly" | "monthly" | "quarterly";
 type Range = PaceRange | "trends";
 const PACE_RANGES: PaceRange[] = ["daily", "weekly", "monthly", "quarterly"];
-type RepName = "Younkyung" | "Yuji" | "Norihide" | "Ayumi";
+type RepName = "Younkyung" | "Yuji" | "Norihide" | "Ayumi" | "Reiha";
 type RepFilter = "All" | RepName;
 type TypeFilter = "All" | Metric;
 type Stage = "Intro / meeting" | "Demo" | "Trial" | "Proposal" | "Onboarding" | "Q&A" | "Other";
@@ -47,6 +47,7 @@ const REPS: Rep[] = [
   { name: "Yuji", leave: false, v: { daily: v(0, 0, 11, 0), weekly: v(4, 0, 29, 7), monthly: v(4, 0, 19, 6), quarterly: v(990, 15, 700, 23) }, nov: v(168, 15, 456, 10), callsWeekly: [1, 1, 0, 0, null, 0, 1, 0, 3, 0, null, 2, 0] },
   { name: "Norihide", leave: false, v: { daily: v(0, 0, 0, 0), weekly: v(0, 0, 7, 1), monthly: v(0, 0, 1, 1), quarterly: v(418, 11, 675, 21) }, nov: v(120, 1, 292, 9), callsWeekly: [1, 1, 0, 3, null, 0, 0, 5, 0, 1, null, 2, 7] },
   { name: "Ayumi", leave: false, v: { daily: v(0, 0, 0, 0), weekly: v(14, 0, 7, 1), monthly: v(14, 0, 7, 1), quarterly: v(85, 0, 7, 1) }, nov: v(0, 0, 0, 0), callsWeekly: [1, 0, 0, 0, null, 0, 0, 0, 2, 0, null, 0, 0] },
+  { name: "Reiha", leave: false, v: { daily: v(0, 0, 0, 0), weekly: v(0, 0, 0, 0), monthly: v(0, 0, 0, 0), quarterly: v(0, 0, 0, 0) }, nov: v(0, 0, 0, 0), callsWeekly: [null, null, null, null, null, null, null, null, null, null, null, null, null] },
 ];
 
 // Daily reads from the activity routine's dashboard log (last read of each workday, about 17:00 JST; 19 Nov last read 14:07). 23 Nov holiday (勤労感謝の日): empty slot, not 0. 1 Dec uses tonight's 19:55 read.
@@ -60,6 +61,7 @@ const DAILY: Record<RepName, Record<DailyMetric, (number | null)[]>> = {
   Yuji: { Calls: [2, 6, 0, N, 3, 0, 0, 0, 0, 0, 0], Emails: [2, 16, 8, N, 48, 71, 1, 43, 0, 10, 3], Bookings: [0, 0, 1, N, 0, 1, 2, 1, 0, 2, 2] },
   Norihide: { Calls: [1, 0, 0, N, 0, 0, 0, 0, 0, 0, 0], Emails: [0, 0, 1, N, 0, 0, 0, 0, 0, 0, 0], Bookings: [0, 0, 0, N, 0, 1, 0, 0, 0, 1, 0] },
   Ayumi: { Calls: [0, 0, 0, N, 0, 0, 0, 0, 0, 0, 0], Emails: [0, 0, 0, N, 0, 0, 0, 0, 0, 0, 2], Bookings: [0, 0, 0, N, 0, 0, 0, 0, 0, 0, 0] },
+  Reiha: { Calls: [N, N, N, N, N, N, N, N, N, N, N], Emails: [N, N, N, N, N, N, N, N, N, N, N], Bookings: [N, N, N, N, N, N, N, N, N, N, N] },
 };
 const sumN = (a: (number | null)[]): number => a.reduce((s: number, x: number | null) => s + (x ?? 0), 0);
 
@@ -153,7 +155,7 @@ function buildHeadline(range: Range, rep: RepFilter, type: TypeFilter, stage: St
   const pr: PaceRange = range;
   const per = ms.map((m: Metric) => ({ m, p: teamPace(reps, pr, m) })).sort((a, b) => a.p - b.p);
   const overall = per.reduce((s: number, x) => s + x.p, 0) / per.length;
-  const scope = rep === "All" ? "(4 active reps)" : "";
+  const scope = rep === "All" ? "(5 active reps)" : "";
   let s = `${who} at ${Math.round(overall)}% of ${RANGES[pr].label} pace${type === "All" ? "" : ` on ${type.toLowerCase()}`} ${scope}`.trim() + ".";
   const rest = per.filter((x) => x.p < 100);
   if (rest.length > 0 && ms.length > 1) s += ` ${rest.map((x) => `${x.m} at ${Math.round(x.p)}%`).join(", ")}.`;
@@ -197,7 +199,7 @@ function PaceLegend() {
 }
 // ===== end pace colour scale =====
 
-const REP_COLORS: Record<RepName, string> = { Younkyung: NAVY, Yuji: "#3A7CA5", Norihide: "#81C3D7", Ayumi: "#9AA3B2" };
+const REP_COLORS: Record<RepName, string> = { Younkyung: NAVY, Yuji: "#3A7CA5", Norihide: "#81C3D7", Ayumi: "#9AA3B2", Reiha: "#134074" };
 const HOLIDAYS: Record<string, string> = {
   "2026-11-03": "文化の日", "2026-11-23": "勤労感謝の日", "2027-01-01": "元日", "2027-01-11": "成人の日", "2027-02-11": "建国記念の日",
   "2027-02-23": "天皇誕生日", "2027-03-22": "春分の日 (振替)", "2027-04-29": "昭和の日", "2027-05-03": "憲法記念日", "2027-05-04": "みどりの日", "2027-05-05": "こどもの日",
@@ -571,7 +573,7 @@ export default function App() {
       }),
     };
   });
-  const whoLabel = rep === "All" ? "team (4 active reps)" : rep;
+  const whoLabel = rep === "All" ? "team (5 active reps)" : rep;
   const novMetric: Metric = type === "All" ? "Emails" : type;
   const cellRep: RepName | null = openCell ? (openCell.split("|")[0] as RepName) : null;
   const cellMetric: Metric | null = openCell ? (openCell.split("|")[1] as Metric) : null;
@@ -615,7 +617,7 @@ export default function App() {
             <Segmented<Range> options={RANGE_OPTS} value={range} onChange={(x: Range) => setRange(x)} />
           </div>
           <div style={{ minWidth: 160 }}>
-            <Select<RepFilter> label="Rep" value={rep} onChange={(x: RepFilter) => setRep(x)} options={[{ value: "All", label: "All reps" }, { value: "Younkyung", label: "Younkyung" }, { value: "Yuji", label: "Yuji" }, { value: "Norihide", label: "Norihide" }, { value: "Ayumi", label: "Ayumi" }]} />
+            <Select<RepFilter> label="Rep" value={rep} onChange={(x: RepFilter) => setRep(x)} options={[{ value: "All", label: "All reps" }, { value: "Younkyung", label: "Younkyung" }, { value: "Yuji", label: "Yuji" }, { value: "Norihide", label: "Norihide" }, { value: "Ayumi", label: "Ayumi" }, { value: "Reiha", label: "Reiha" }]} />
           </div>
           <div style={{ minWidth: 160 }}>
             <Select<TypeFilter> label="Activity type" value={type} onChange={(x: TypeFilter) => setType(x)} options={[{ value: "All", label: "All types" }, { value: "Prospecting", label: "Prospecting" }, { value: "Calls", label: "Calls" }, { value: "Emails", label: "Emails" }, { value: "Bookings", label: "Bookings" }]} />
